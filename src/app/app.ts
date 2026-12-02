@@ -2,7 +2,6 @@ import {ChangeDetectionStrategy, Component, signal, computed, AfterViewInit, eff
 import {MatIconModule} from '@angular/material/icon';
 import {Title, Meta} from '@angular/platform-browser';
 import {BeforeAfterSliderComponent} from './before-after-slider/before-after-slider';
-import {UsVsCompetitorsComponent} from './us-vs-competitors/us-vs-competitors';
 
 export interface GalleryItem {
   id: string;
@@ -49,7 +48,7 @@ export interface Breadcrumb {
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-root',
-  imports: [MatIconModule, BeforeAfterSliderComponent, UsVsCompetitorsComponent],
+  imports: [MatIconModule, BeforeAfterSliderComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -136,9 +135,6 @@ export class App implements AfterViewInit {
         }
         break;
       }
-      case 'us-vs-competitors':
-        items.push({ label: 'Us vs. Competitors', target: '#us-vs-competitors', icon: 'insights' });
-        break;
       case 'about':
         items.push({ label: 'About Clark & Wolcott', target: '#about', icon: 'person' });
         break;
@@ -1016,11 +1012,6 @@ export class App implements AfterViewInit {
         case 'calculator':
           title = 'Masonry Estimate Calculator | Clark & Wolcott Rochester NY';
           description = 'Calculate estimated cost ranges and project timeframes for historic restoration, chimney repair, residential stone patios, and basement waterproofing.';
-          imageUrl = '/images/Historic Restoration/420027_565074536849778_301498888_n.jpg';
-          break;
-        case 'us-vs-competitors':
-          title = 'Clark & Wolcott vs. Rochester Competitors | Market Intelligence Report';
-          description = 'Compare Clark & Wolcott Masonry directly against Rochester NY competitors with verified pricing benchmarks, contractor landscape scores, and risk records.';
           imageUrl = '/images/Historic Restoration/420027_565074536849778_301498888_n.jpg';
           break;
         case 'about':
