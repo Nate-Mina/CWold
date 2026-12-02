@@ -1,10 +1,14 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
-  HostListener,
-  ViewChild,
-  signal
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+  viewChild
 } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 
@@ -56,7 +60,7 @@ export interface BeforeAfterProject {
             <button
               type="button"
               (click)="selectProject(proj)"
-              [class]="activeProject().id === proj.id ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-stone-950 shadow-md flex items-center gap-1.5 transition-all' : 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-800/90 text-stone-300 hover:bg-stone-700 border border-stone-700 transition-all'"
+              [class]="activeProject().id === proj.id ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-stone-950 shadow-md flex items-center gap-1.5 transition-all' : 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-800/90 text-stone-300 hover:bg-stone-700 border border-stone-700 transition-all flex items-center gap-1.5'"
             >
               <mat-icon style="font-size: 16px; width: 16px; height: 16px;">
                 {{ activeProject().id === proj.id ? 'radio_button_checked' : 'radio_button_unchecked' }}
@@ -68,62 +72,69 @@ export interface BeforeAfterProject {
       </div>
 
       <!-- Main Comparison View Container -->
-      <div class="relative w-full rounded-2xl overflow-hidden border border-stone-700 shadow-2xl bg-black select-none" #containerEl>
+      <div class="relative w-full rounded-2xl overflow-hidden border border-stone-700 shadow-2xl bg-black select-none">
         <!-- Mode: Interactive Split Slider -->
         @if (viewMode() === 'split') {
-          <div 
-            class="relative aspect-[4/3] sm:aspect-[16/9] w-full cursor-ew-resize overflow-hidden"
-            (mousedown)="startDragging($event)"
-            (touchstart)="startDragging($event)"
-            (mousemove)="onDrag($event)"
-            (touchmove)="onDrag($event)"
-            (mouseup)="stopDragging()"
-            (mouseleave)="stopDragging()"
-            (touchend)="stopDragging()"
+          <div
+            #sliderStage
+            tabindex="0"
+            role="slider"
+            aria-label="Before and after masonry restoration comparison slider"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-valuenow]="sliderPosition()"
+            class="relative aspect-[4/3] sm:aspect-[16/9] w-full cursor-ew-resize overflow-hidden touch-none select-none focus:outline-none focus:ring-2 focus:ring-amber-400"
+            (pointerdown)="onPointerDown($event)"
+            (pointermove)="onPointerMove($event)"
+            (pointerup)="onPointerUp($event)"
+            (pointercancel)="onPointerUp($event)"
+            (lostpointercapture)="stopDragging()"
+            (keydown)="handleKeyDown($event)"
+            (dragstart)="$event.preventDefault()"
           >
             <!-- After Image (Base Layer - 100% width) -->
-            <div class="absolute inset-0 w-full h-full">
+            <div class="absolute inset-0 w-full h-full pointer-events-none">
               <img
                 [src]="activeProject().afterImage"
                 [alt]="activeProject().title + ' - After Restoration'"
                 referrerpolicy="no-referrer"
-                class="w-full h-full object-cover"
+                draggable="false"
+                class="w-full h-full object-cover select-none"
               />
               <!-- After Badge -->
-              <div class="absolute top-4 right-4 z-10 px-3 py-1.5 rounded-lg bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 text-xs font-bold uppercase tracking-wider backdrop-blur-md flex items-center gap-1.5 shadow-lg">
+              <div class="absolute top-4 right-4 z-10 px-3 py-1.5 rounded-lg bg-emerald-950/85 border border-emerald-500/50 text-emerald-300 text-xs font-bold uppercase tracking-wider backdrop-blur-md flex items-center gap-1.5 shadow-lg">
                 <mat-icon class="text-sm text-emerald-400">check_circle</mat-icon>
                 <span>RESTORED (After)</span>
               </div>
             </div>
 
-            <!-- Before Image (Clipped Overlay Layer) -->
-            <div 
-              class="absolute top-0 left-0 bottom-0 overflow-hidden"
-              [style.width.%]="sliderPosition()"
+            <!-- Before Image (Clipped Overlay Layer using clip-path for pixel-accurate alignment) -->
+            <div
+              class="absolute inset-0 w-full h-full pointer-events-none"
+              [style.clip-path]="'inset(0 ' + (100 - sliderPosition()) + '% 0 0)'"
             >
-              <div class="absolute top-0 left-0 bottom-0 w-[100vw] h-full" [style.width.px]="containerWidth()">
-                <img
-                  [src]="activeProject().beforeImage"
-                  [alt]="activeProject().title + ' - Before Restoration'"
-                  referrerpolicy="no-referrer"
-                  class="w-full h-full object-cover"
-                />
-              </div>
+              <img
+                [src]="activeProject().beforeImage"
+                [alt]="activeProject().title + ' - Before Restoration'"
+                referrerpolicy="no-referrer"
+                draggable="false"
+                class="w-full h-full object-cover select-none"
+              />
               <!-- Before Badge -->
-              <div class="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-lg bg-red-950/80 border border-red-500/50 text-red-300 text-xs font-bold uppercase tracking-wider backdrop-blur-md flex items-center gap-1.5 shadow-lg">
+              <div class="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-lg bg-red-950/85 border border-red-500/50 text-red-300 text-xs font-bold uppercase tracking-wider backdrop-blur-md flex items-center gap-1.5 shadow-lg">
                 <mat-icon class="text-sm text-red-400">warning</mat-icon>
                 <span>DETERIORATED (Before)</span>
               </div>
             </div>
 
             <!-- Vertical Divider Bar -->
-            <div 
+            <div
               class="absolute top-0 bottom-0 z-20 w-1 bg-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.8)] -ml-0.5 pointer-events-none"
               [style.left.%]="sliderPosition()"
             >
               <!-- Draggable Slider Handle -->
-              <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-amber-500 text-stone-950 font-bold border-2 border-white shadow-2xl flex items-center justify-center cursor-grab active:cursor-grabbing transform transition-transform hover:scale-110">
-                <mat-icon style="font-size: 20px; width: 20px; height: 20px;">unfold_more</mat-icon>
+              <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-amber-500 text-stone-950 font-bold border-2 border-white shadow-2xl flex items-center justify-center transform transition-transform">
+                <mat-icon class="rotate-90" style="font-size: 20px; width: 20px; height: 20px;">unfold_more</mat-icon>
               </div>
             </div>
           </div>
@@ -136,7 +147,8 @@ export interface BeforeAfterProject {
                 [src]="activeProject().beforeImage"
                 [alt]="activeProject().title + ' Before'"
                 referrerpolicy="no-referrer"
-                class="w-full h-full object-cover"
+                draggable="false"
+                class="w-full h-full object-cover select-none"
               />
               <div class="absolute top-3 left-3 px-3 py-1 rounded bg-red-950/90 text-red-300 text-xs font-bold uppercase tracking-wider border border-red-500/40">
                 Original Deteriorated State
@@ -149,7 +161,8 @@ export interface BeforeAfterProject {
                 [src]="activeProject().afterImage"
                 [alt]="activeProject().title + ' After'"
                 referrerpolicy="no-referrer"
-                class="w-full h-full object-cover"
+                draggable="false"
+                class="w-full h-full object-cover select-none"
               />
               <div class="absolute top-3 right-3 px-3 py-1 rounded bg-emerald-950/90 text-emerald-300 text-xs font-bold uppercase tracking-wider border border-emerald-500/40">
                 Restored Craftsmanship
@@ -167,9 +180,9 @@ export interface BeforeAfterProject {
             <button
               type="button"
               (click)="setSliderPos(0)"
-              [class]="sliderPosition() === 0 ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-red-900 text-white border border-red-500' : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-800 text-stone-300 hover:bg-stone-700'"
+              [class]="sliderPosition() === 0 ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-900 text-white border border-emerald-500' : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-800 text-stone-300 hover:bg-stone-700'"
             >
-              100% Before
+              100% After
             </button>
 
             <button
@@ -183,9 +196,9 @@ export interface BeforeAfterProject {
             <button
               type="button"
               (click)="setSliderPos(100)"
-              [class]="sliderPosition() === 100 ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-900 text-white border border-emerald-500' : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-800 text-stone-300 hover:bg-stone-700'"
+              [class]="sliderPosition() === 100 ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-red-900 text-white border border-red-500' : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-800 text-stone-300 hover:bg-stone-700'"
             >
-              100% Restored
+              100% Before
             </button>
 
             <button
@@ -273,13 +286,15 @@ export interface BeforeAfterProject {
   `
 })
 export class BeforeAfterSliderComponent {
-  @ViewChild('containerEl') containerEl!: ElementRef<HTMLDivElement>;
+  private readonly destroyRef = inject(DestroyRef);
+  readonly sliderStage = viewChild<ElementRef<HTMLDivElement>>('sliderStage');
 
-  sliderPosition = signal<number>(50); // percentage 0 to 100
-  isDragging = signal<boolean>(false);
-  isAutoSliding = signal<boolean>(false);
-  viewMode = signal<'split' | 'side'>('split');
-  containerWidth = signal<number>(800);
+  readonly projectId = input<string | null>(null);
+
+  readonly sliderPosition = signal<number>(50); // percentage 0 to 100 (width of Before layer)
+  readonly isDragging = signal<boolean>(false);
+  readonly isAutoSliding = signal<boolean>(false);
+  readonly viewMode = signal<'split' | 'side'>('split');
 
   private autoSlideInterval: ReturnType<typeof setInterval> | null = null;
 
@@ -349,7 +364,19 @@ export class BeforeAfterSliderComponent {
     }
   ];
 
-  activeProject = signal<BeforeAfterProject>(this.projects[0]);
+  readonly activeProject = signal<BeforeAfterProject>(this.projects[0]);
+
+  constructor() {
+    this.destroyRef.onDestroy(() => this.stopAutoSlide());
+    effect(() => {
+      const targetId = this.projectId();
+      if (!targetId) return;
+      const match = this.projects.find((p) => p.id === targetId);
+      if (match) {
+        untracked(() => this.selectProject(match));
+      }
+    });
+  }
 
   selectProject(proj: BeforeAfterProject) {
     this.activeProject.set(proj);
@@ -358,6 +385,7 @@ export class BeforeAfterSliderComponent {
   }
 
   setSliderPos(pos: number) {
+    this.viewMode.set('split');
     this.sliderPosition.set(pos);
     this.stopAutoSlide();
   }
@@ -366,18 +394,20 @@ export class BeforeAfterSliderComponent {
     if (this.isAutoSliding()) {
       this.stopAutoSlide();
     } else {
+      this.viewMode.set('split');
       this.startAutoSlide();
     }
   }
 
   private startAutoSlide() {
+    this.stopAutoSlide();
     this.isAutoSliding.set(true);
     let direction = 1; // 1 for right, -1 for left
     this.autoSlideInterval = setInterval(() => {
       const current = this.sliderPosition();
       if (current >= 95) direction = -1;
       if (current <= 5) direction = 1;
-      this.sliderPosition.set(current + direction * 1);
+      this.sliderPosition.set(Math.max(0, Math.min(100, current + direction)));
     }, 40);
   }
 
@@ -389,57 +419,68 @@ export class BeforeAfterSliderComponent {
     }
   }
 
-  startDragging(event: MouseEvent | TouchEvent) {
+  onPointerDown(event: PointerEvent) {
+    if (event.pointerType === 'mouse' && event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    const target = event.currentTarget as HTMLElement | null;
+    target?.focus?.({ preventScroll: true });
+    try {
+      target?.setPointerCapture?.(event.pointerId);
+    } catch {
+      // Ignore if pointer capture is unsupported
+    }
     this.isDragging.set(true);
     this.stopAutoSlide();
-    this.updatePosition(event);
+    this.updatePositionFromClientX(event.clientX);
   }
 
-  onDrag(event: MouseEvent | TouchEvent) {
+  onPointerMove(event: PointerEvent) {
     if (!this.isDragging()) return;
-    this.updatePosition(event);
+    this.updatePositionFromClientX(event.clientX);
+  }
+
+  onPointerUp(event: PointerEvent) {
+    if (!this.isDragging()) return;
+    const target = event.currentTarget as HTMLElement | null;
+    try {
+      if (target?.hasPointerCapture?.(event.pointerId)) {
+        target.releasePointerCapture(event.pointerId);
+      }
+    } catch {
+      // Ignore release errors
+    }
+    this.isDragging.set(false);
   }
 
   stopDragging() {
     this.isDragging.set(false);
   }
 
-  private updatePosition(event: MouseEvent | TouchEvent) {
-    if (!this.containerEl) return;
-    const rect = this.containerEl.nativeElement.getBoundingClientRect();
-    this.containerWidth.set(rect.width);
-
-    let clientX = 0;
-    if (event instanceof MouseEvent) {
-      clientX = event.clientX;
-    } else if (event.touches && event.touches.length > 0) {
-      clientX = event.touches[0].clientX;
-    }
+  private updatePositionFromClientX(clientX: number) {
+    const el = this.sliderStage()?.nativeElement;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0) return;
 
     const offsetX = clientX - rect.left;
-    let percentage = (offsetX / rect.width) * 100;
-    if (percentage < 0) percentage = 0;
-    if (percentage > 100) percentage = 100;
-
+    const percentage = Math.max(0, Math.min(100, (offsetX / rect.width) * 100));
     this.sliderPosition.set(Math.round(percentage));
   }
 
-  @HostListener('window:resize')
-  onResize() {
-    if (this.containerEl) {
-      this.containerWidth.set(this.containerEl.nativeElement.getBoundingClientRect().width);
-    }
-  }
-
-  @HostListener('keydown', ['$event'])
   handleKeyDown(event: KeyboardEvent) {
     if (event.key === 'ArrowLeft') {
+      event.preventDefault();
       this.setSliderPos(Math.max(0, this.sliderPosition() - 5));
     } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
       this.setSliderPos(Math.min(100, this.sliderPosition() + 5));
     } else if (event.key === 'Home') {
+      event.preventDefault();
       this.setSliderPos(0);
     } else if (event.key === 'End') {
+      event.preventDefault();
       this.setSliderPos(100);
     }
   }

@@ -2,6 +2,7 @@ import {ChangeDetectionStrategy, Component, signal, computed, AfterViewInit, eff
 import {MatIconModule} from '@angular/material/icon';
 import {Title, Meta} from '@angular/platform-browser';
 import {BeforeAfterSliderComponent} from './before-after-slider/before-after-slider';
+import {UsVsCompetitorsComponent} from './us-vs-competitors/us-vs-competitors';
 
 export interface GalleryItem {
   id: string;
@@ -12,6 +13,7 @@ export interface GalleryItem {
   description: string;
   location?: string;
   hasBeforeAfter?: boolean;
+  beforeAfterProjectId?: string;
   beforeImageUrl?: string;
   afterImageUrl?: string;
 }
@@ -47,7 +49,7 @@ export interface Breadcrumb {
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-root',
-  imports: [MatIconModule, BeforeAfterSliderComponent],
+  imports: [MatIconModule, BeforeAfterSliderComponent, UsVsCompetitorsComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -59,6 +61,7 @@ export class App implements AfterViewInit {
   formSubmitted = signal(false);
   activeCategory = signal<'all' | 'historic' | 'residential' | 'remodeling' | 'commercial' | 'gallery'>('all');
   selectedImage = signal<GalleryItem | null>(null);
+  activeBeforeAfterProjectId = signal<string | null>(null);
   openFaqIndex = signal<number | null>(0);
   darkMode = signal(true);
   activeSection = signal<string>('hero');
@@ -133,6 +136,9 @@ export class App implements AfterViewInit {
         }
         break;
       }
+      case 'us-vs-competitors':
+        items.push({ label: 'Us vs. Competitors', target: '#us-vs-competitors', icon: 'insights' });
+        break;
       case 'about':
         items.push({ label: 'About Clark & Wolcott', target: '#about', icon: 'person' });
         break;
@@ -282,6 +288,7 @@ export class App implements AfterViewInit {
       description: 'Hand-tuckpointed historic brick chimney using custom-matched lime mortar to preserve 19th-century architecture.',
       location: 'Brighton Landmark Victorian District',
       hasBeforeAfter: true,
+      beforeAfterProjectId: 'chimney-restoration',
       beforeImageUrl: '/images/before-after/historic_chimney_before_1786033351022.jpg',
       afterImageUrl: '/images/before-after/historic_chimney_after_1786033364414.jpg'
     },
@@ -294,6 +301,7 @@ export class App implements AfterViewInit {
       description: 'Careful removal of damaged cement mortar and repointing with period-appropriate breathable mortar mix.',
       location: 'East Avenue Historic District',
       hasBeforeAfter: true,
+      beforeAfterProjectId: 'brick-facade',
       beforeImageUrl: '/images/before-after/brick_facade_before_1786033440911.jpg',
       afterImageUrl: '/images/before-after/brick_facade_after_1786033500900.jpg'
     },
@@ -306,6 +314,7 @@ export class App implements AfterViewInit {
       description: 'Complete restoration of historic stone foundation and exterior masonry details.',
       location: 'Canandaigua Historic Estate (Est. 1885)',
       hasBeforeAfter: true,
+      beforeAfterProjectId: 'stone-foundation',
       beforeImageUrl: '/images/before-after/stone_foundation_before_1786033378513.jpg',
       afterImageUrl: '/images/before-after/stone_foundation_after_1786033391106.jpg'
     },
@@ -327,6 +336,7 @@ export class App implements AfterViewInit {
       description: 'Structural stabilization and repointing of fieldstone foundation wall on a historic estate.',
       location: 'Canandaigua, NY',
       hasBeforeAfter: true,
+      beforeAfterProjectId: 'heritage-pier',
       beforeImageUrl: '/images/Historic Restoration/663_565075226849709_701324705_n.jpg',
       afterImageUrl: '/images/Historic Restoration/663_565075226849709_701324705_n_edited.jpg'
     },
@@ -899,6 +909,17 @@ export class App implements AfterViewInit {
     this.selectedImage.set(null);
   }
 
+  launchBeforeAfterComparison(item: GalleryItem) {
+    if (item.beforeAfterProjectId) {
+      this.activeBeforeAfterProjectId.set(item.beforeAfterProjectId);
+    }
+    this.closeLightbox();
+    const el = document.getElementById('before-after');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
   toggleFaq(index: number) {
     if (this.openFaqIndex() === index) {
       this.openFaqIndex.set(null);
@@ -995,6 +1016,11 @@ export class App implements AfterViewInit {
         case 'calculator':
           title = 'Masonry Estimate Calculator | Clark & Wolcott Rochester NY';
           description = 'Calculate estimated cost ranges and project timeframes for historic restoration, chimney repair, residential stone patios, and basement waterproofing.';
+          imageUrl = '/images/Historic Restoration/420027_565074536849778_301498888_n.jpg';
+          break;
+        case 'us-vs-competitors':
+          title = 'Clark & Wolcott vs. Rochester Competitors | Market Intelligence Report';
+          description = 'Compare Clark & Wolcott Masonry directly against Rochester NY competitors with verified pricing benchmarks, contractor landscape scores, and risk records.';
           imageUrl = '/images/Historic Restoration/420027_565074536849778_301498888_n.jpg';
           break;
         case 'about':

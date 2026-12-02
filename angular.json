@@ -33,6 +33,11 @@
                 "input": "public"
               },
               {
+                "glob": "Clark & Wolcott Masonry vs. Rochester Competitors _ Market Intelligence Report.html",
+                "input": ".",
+                "output": "."
+              },
+              {
                 "glob": "**/*",
                 "input": "images",
                 "output": "images"
@@ -81,6 +86,9 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "allowedHosts": true
+          },
           "configurations": {
             "production": {
               "buildTarget": "app:build:production"
