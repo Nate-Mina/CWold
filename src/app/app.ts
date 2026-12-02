@@ -1,7 +1,9 @@
-import {ChangeDetectionStrategy, Component, signal, computed, AfterViewInit, effect, inject} from '@angular/core';
+import {ChangeDetectionStrategy, Component, DestroyRef, signal, computed, AfterViewInit, effect, inject} from '@angular/core';
+import {ReactiveFormsModule, FormControl, FormGroup, Validators} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
 import {Title, Meta} from '@angular/platform-browser';
 import {BeforeAfterSliderComponent} from './before-after-slider/before-after-slider';
+import {MarketReportComponent} from './market-report/market-report';
 
 export interface GalleryItem {
   id: string;
@@ -48,15 +50,25 @@ export interface Breadcrumb {
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-root',
-  imports: [MatIconModule, BeforeAfterSliderComponent],
+  imports: [MatIconModule, ReactiveFormsModule, BeforeAfterSliderComponent, MarketReportComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
+  host: {
+    '(document:keydown.escape)': 'onEscapeKey()'
+  }
 })
 export class App implements AfterViewInit {
   private titleService = inject(Title);
   private metaService = inject(Meta);
+  private destroyRef = inject(DestroyRef);
+  private sectionObserver: IntersectionObserver | null = null;
 
   isMobileMenuOpen = signal(false);
+  isResidentialDropdownOpen = signal(false);
+  isMobileResidentialOpen = signal(false);
+  isCompetitorsDropdownOpen = signal(false);
+  isMobileCompetitorsOpen = signal(false);
+  activePage = signal<'home' | 'competitors'>('home');
   formSubmitted = signal(false);
   activeCategory = signal<'all' | 'historic' | 'residential' | 'remodeling' | 'commercial' | 'gallery'>('all');
   selectedImage = signal<GalleryItem | null>(null);
@@ -64,6 +76,28 @@ export class App implements AfterViewInit {
   openFaqIndex = signal<number | null>(0);
   darkMode = signal(true);
   activeSection = signal<string>('hero');
+
+  isResidentialActive = computed(() => {
+    if (this.activePage() !== 'home') return false;
+    const sec = this.activeSection();
+    return sec === 'home-masonry' || sec === 'home-remodeling' || sec === 'historic-restoration';
+  });
+
+  residentialTabs = [
+    { id: 'home-masonry', label: 'Home Masonry', desc: 'Patios, walkways & retaining walls', icon: 'home' },
+    { id: 'home-remodeling', label: 'Home Remodeling', desc: 'Stone veneers, additions & pier support', icon: 'architecture' },
+    { id: 'historic-restoration', label: 'Home Restoration', desc: 'Historic brick, stone & lime mortar', icon: 'account_balance' }
+  ];
+
+  competitorReportTabs = [
+    { id: 'top', label: 'Report Overview', desc: 'Market summary & key benchmarks', icon: 'analytics' },
+    { id: 'comparison', label: 'Us vs. Competitors', desc: 'Side-by-side standard comparison', icon: 'compare_arrows' },
+    { id: 'pricing', label: 'Pricing Benchmarks', desc: 'Regional $/sq.ft. cost chart', icon: 'bar_chart' },
+    { id: 'leaders', label: 'Competitor Field', desc: 'Rochester contractor directory', icon: 'groups' },
+    { id: 'risk', label: 'Risk Watch', desc: 'Failure modes & BBB/AG records', icon: 'warning_amber' },
+    { id: 'sources', label: 'Data Sources', desc: 'Government & trade references', icon: 'menu_book' },
+    { id: 'guide', label: 'Our Advantage', desc: 'Standards vs. competitor shortcuts', icon: 'verified_user' }
+  ];
 
   constructor() {
     effect(() => {
@@ -76,6 +110,7 @@ export class App implements AfterViewInit {
   }
 
   breadcrumbs = computed<Breadcrumb[]>(() => {
+    const page = this.activePage();
     const sec = this.activeSection();
     const cat = this.activeCategory();
     const img = this.selectedImage();
@@ -83,6 +118,15 @@ export class App implements AfterViewInit {
     const items: Breadcrumb[] = [
       { label: 'Home', target: '#hero', icon: 'home' }
     ];
+
+    if (page === 'competitors') {
+      items.push({ label: 'Us vs. Competitors', target: '#competitors-top', icon: 'insights' });
+      const activeTab = this.competitorReportTabs.find(t => t.id === sec && t.id !== 'top');
+      if (activeTab) {
+        items.push({ label: activeTab.label, icon: activeTab.icon });
+      }
+      return items;
+    }
 
     if (img) {
       items.push({ label: 'Work Gallery', target: '#gallery', icon: 'collections' });
@@ -162,29 +206,38 @@ export class App implements AfterViewInit {
   isAskExpertModalOpen = signal(false);
   askExpertSubmitted = signal(false);
 
+  askExpertForm = new FormGroup({
+    name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    contact: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    question: new FormControl('', { nonNullable: true, validators: [Validators.required] })
+  });
+
+  // Consultation contact form
+  contactForm = new FormGroup({
+    firstName: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    lastName: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
+    phone: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    message: new FormControl('', { nonNullable: true, validators: [Validators.required] })
+  });
+
   openAskExpertModal() {
-    this.isAskExpertModalOpen.set(true);
     this.askExpertSubmitted.set(false);
+    this.askExpertForm.reset();
+    this.isAskExpertModalOpen.set(true);
   }
 
   closeAskExpertModal() {
     this.isAskExpertModalOpen.set(false);
   }
 
-  submitAskExpert(event: Event) {
-    event.preventDefault();
+  submitAskExpert() {
+    if (this.askExpertForm.invalid) {
+      this.askExpertForm.markAllAsTouched();
+      return;
+    }
     this.askExpertSubmitted.set(true);
   }
-
-  // Contact form pre-fill state
-  contactForm = signal({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-    serviceType: 'Historic Restoration',
-    message: ''
-  });
 
   services: ServiceItem[] = [
     {
@@ -836,43 +889,111 @@ export class App implements AfterViewInit {
   });
 
   ngAfterViewInit() {
-    if (typeof window !== 'undefined' && 'IntersectionObserver' in window) {
-      const sectionIds = [
-        'hero',
-        'historic-restoration',
-        'home-masonry',
-        'home-remodeling',
-        'commercial-masonry',
-        'services',
-        'gallery',
-        'calculator',
-        'about',
-        'contact'
-      ];
+    this.destroyRef.onDestroy(() => this.disconnectSectionObserver());
+    this.setupSectionObserver();
+  }
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
-              this.activeSection.set(entry.target.id);
-            }
-          });
-        },
-        {
-          threshold: [0.25, 0.5],
-          rootMargin: '-80px 0px -40% 0px'
-        }
-      );
+  private disconnectSectionObserver() {
+    if (this.sectionObserver) {
+      this.sectionObserver.disconnect();
+      this.sectionObserver = null;
+    }
+  }
 
-      sectionIds.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) observer.observe(el);
-      });
+  private setupSectionObserver() {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+    if (this.activePage() !== 'home') return;
+
+    this.disconnectSectionObserver();
+
+    const sectionIds = [
+      'hero',
+      'historic-restoration',
+      'home-masonry',
+      'home-remodeling',
+      'commercial-masonry',
+      'services',
+      'gallery',
+      'calculator',
+      'about',
+      'contact'
+    ];
+
+    this.sectionObserver = new IntersectionObserver(
+      (entries) => {
+        if (this.activePage() !== 'home') return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+            this.activeSection.set(entry.target.id);
+          }
+        });
+      },
+      {
+        threshold: [0.25, 0.5],
+        rootMargin: '-80px 0px -40% 0px'
+      }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && this.sectionObserver) {
+        this.sectionObserver.observe(el);
+      }
+    });
+  }
+
+  onEscapeKey() {
+    this.isResidentialDropdownOpen.set(false);
+    this.isCompetitorsDropdownOpen.set(false);
+    if (this.selectedImage()) {
+      this.closeLightbox();
+    }
+    if (this.isAskExpertModalOpen()) {
+      this.closeAskExpertModal();
+    }
+    if (this.isMobileMenuOpen()) {
+      this.closeMobileMenu();
     }
   }
 
   toggleMobileMenu() {
     this.isMobileMenuOpen.update(v => !v);
+  }
+
+  openResidentialDropdown() {
+    this.isCompetitorsDropdownOpen.set(false);
+    this.isResidentialDropdownOpen.set(true);
+  }
+
+  closeResidentialDropdown() {
+    this.isResidentialDropdownOpen.set(false);
+  }
+
+  toggleResidentialDropdown() {
+    this.isCompetitorsDropdownOpen.set(false);
+    this.isResidentialDropdownOpen.update(v => !v);
+  }
+
+  toggleMobileResidential() {
+    this.isMobileResidentialOpen.update(v => !v);
+  }
+
+  openCompetitorsDropdown() {
+    this.isResidentialDropdownOpen.set(false);
+    this.isCompetitorsDropdownOpen.set(true);
+  }
+
+  closeCompetitorsDropdown() {
+    this.isCompetitorsDropdownOpen.set(false);
+  }
+
+  toggleCompetitorsDropdown() {
+    this.isResidentialDropdownOpen.set(false);
+    this.isCompetitorsDropdownOpen.update(v => !v);
+  }
+
+  toggleMobileCompetitors() {
+    this.isMobileCompetitorsOpen.update(v => !v);
   }
 
   toggleDarkMode() {
@@ -884,12 +1005,72 @@ export class App implements AfterViewInit {
   }
 
   navigateSection(secId: string) {
+    const wasOnCompetitors = this.activePage() === 'competitors';
+    this.activePage.set('home');
     this.activeSection.set(secId);
+    this.isResidentialDropdownOpen.set(false);
+    this.isMobileResidentialOpen.set(false);
+    this.isCompetitorsDropdownOpen.set(false);
+    this.isMobileCompetitorsOpen.set(false);
     this.closeMobileMenu();
-    const el = document.getElementById(secId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+
+    const scrollTarget = () => {
+      if (typeof window === 'undefined' || typeof document === 'undefined') return;
+      if (secId === 'hero') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const el = document.getElementById(secId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    if (wasOnCompetitors) {
+      setTimeout(() => {
+        this.setupSectionObserver();
+        scrollTarget();
+      }, 0);
+    } else {
+      scrollTarget();
     }
+  }
+
+  estimateService(serviceId: string) {
+    this.calcService.set(serviceId);
+    this.navigateSection('calculator');
+  }
+
+  openCompetitorsPage(sectionId = 'top') {
+    this.disconnectSectionObserver();
+    this.activePage.set('competitors');
+    this.activeSection.set(sectionId === 'top' ? 'competitors' : sectionId);
+    this.isResidentialDropdownOpen.set(false);
+    this.isMobileResidentialOpen.set(false);
+    this.isCompetitorsDropdownOpen.set(false);
+    this.isMobileCompetitorsOpen.set(false);
+    this.closeMobileMenu();
+
+    setTimeout(() => {
+      if (typeof window === 'undefined' || typeof document === 'undefined') return;
+      if (sectionId === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 0);
+  }
+
+  navigateBreadcrumb(target: string) {
+    const cleanId = target.replace('#', '');
+    if (cleanId === 'competitors-top') {
+      this.openCompetitorsPage('top');
+      return;
+    }
+    this.navigateSection(cleanId);
   }
 
   setCategory(cat: 'all' | 'historic' | 'residential' | 'remodeling' | 'commercial' | 'gallery') {
@@ -927,27 +1108,27 @@ export class App implements AfterViewInit {
   applyEstimateToForm() {
     const serviceName = this.services.find(s => s.id === this.calcService())?.title || 'Masonry Project';
     const est = this.calculatedEstimate();
-    
-    this.contactForm.update(form => ({
-      ...form,
-      serviceType: serviceName,
+
+    this.formSubmitted.set(false);
+    this.contactForm.patchValue({
       message: `I used your Project Calculator for a ${serviceName} project (${this.calcScope()} scope). Estimated range: ${est.range}. Summary: ${est.description}`
-    }));
+    });
 
     // Scroll to contact form smoothly
-    const contactEl = document.getElementById('contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-    }
+    this.navigateSection('contact');
   }
 
-  submitForm(event: Event) {
-    event.preventDefault();
+  submitForm() {
+    if (this.contactForm.invalid) {
+      this.contactForm.markAllAsTouched();
+      return;
+    }
     this.formSubmitted.set(true);
   }
 
   resetForm() {
     this.formSubmitted.set(false);
+    this.contactForm.reset();
   }
 
   private updateSeoMeta(sec: string, cat: string, selectedImg: GalleryItem | null) {
@@ -990,7 +1171,7 @@ export class App implements AfterViewInit {
           if (cat === 'historic') {
             title = 'Historic Restoration Portfolio | Clark & Wolcott Rochester NY';
             description = 'Browse our gallery of historic brick tuckpointing, custom lime mortar matching, and landmark estate restoration projects in Rochester and Finger Lakes.';
-            imageUrl = '/images/Historic Restoration/531727_565074536849759_393066758_n.jpg';
+            imageUrl = '/images/Historic Restoration/531727_565074726849759_393066758_n.jpg';
           } else if (cat === 'residential') {
             title = 'Residential Masonry Portfolio | Clark & Wolcott Rochester NY';
             description = 'Explore custom bluestone patios, red brick walkways, stacked stone retaining walls, and fireplaces built throughout Rochester, NY.';
@@ -1022,6 +1203,17 @@ export class App implements AfterViewInit {
         case 'contact':
           title = 'Contact Clark & Wolcott Masonry | Free Consultations Rochester NY';
           description = 'Get in touch with Clark & Wolcott. Call 585-261-3180 or request a consultation online for historic restoration and residential masonry.';
+          imageUrl = '/images/Historic Restoration/420027_565074536849778_301498888_n.jpg';
+          break;
+        case 'competitors':
+        case 'comparison':
+        case 'pricing':
+        case 'leaders':
+        case 'risk':
+        case 'sources':
+        case 'guide':
+          title = 'Clark & Wolcott vs. Rochester Competitors | Market Intelligence Report';
+          description = 'Compare Clark & Wolcott Masonry against Rochester NY competitors across pricing benchmarks, custom lime mortar standards, and Monroe County records.';
           imageUrl = '/images/Historic Restoration/420027_565074536849778_301498888_n.jpg';
           break;
         default:

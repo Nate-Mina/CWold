@@ -41,40 +41,187 @@
   <!-- Header Navigation -->
   <header [class]="darkMode() ? 'sticky top-0 z-40 bg-stone-900/95 text-stone-100 backdrop-blur-md border-b border-stone-800 transition-colors duration-300' : 'sticky top-0 z-40 bg-stone-50/95 text-stone-900 backdrop-blur-md border-b border-stone-200 transition-colors duration-300'">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-20">
-        <!-- Logo -->
-        <a href="#hero" class="flex items-center gap-3 group">
+      <div class="flex justify-between items-center h-20 gap-4">
+        <!-- Logo (Home Link) -->
+        <a
+          href="#hero"
+          (click)="navigateSection('hero'); $event.preventDefault()"
+          aria-label="Clark & Wolcott Masonry Home"
+          class="flex items-center gap-3 group flex-shrink-0"
+        >
           <div class="w-11 h-11 bg-stone-900 text-amber-500 rounded-lg flex items-center justify-center font-serif font-bold text-xl border border-stone-800 shadow-md group-hover:bg-amber-600 group-hover:text-white transition-colors duration-300">
             CW
           </div>
           <div class="flex flex-col">
-            <span [class]="darkMode() ? 'font-serif font-bold text-xl tracking-tight text-white group-hover:text-amber-400 transition-colors' : 'font-serif font-bold text-xl tracking-tight text-stone-900 group-hover:text-amber-700 transition-colors'">
+            <span [class]="darkMode() ? 'font-serif font-bold text-xl tracking-tight text-white group-hover:text-amber-400 transition-colors whitespace-nowrap' : 'font-serif font-bold text-xl tracking-tight text-stone-900 group-hover:text-amber-700 transition-colors whitespace-nowrap'">
               Clark & Wolcott
             </span>
-            <span [class]="darkMode() ? 'text-[11px] uppercase tracking-widest text-stone-400 font-medium' : 'text-[11px] uppercase tracking-widest text-stone-500 font-medium'">
+            <span [class]="darkMode() ? 'text-[11px] uppercase tracking-widest text-stone-400 font-medium whitespace-nowrap' : 'text-[11px] uppercase tracking-widest text-stone-500 font-medium whitespace-nowrap'">
               Masonry & Construction
             </span>
           </div>
         </a>
 
-        <!-- Desktop Navigation Links matching www.clarkandwolcott.net + Work Gallery + Estimate Calculator + Contact Us -->
-        <nav class="hidden lg:flex items-center space-x-5">
-          <a href="#hero" (click)="navigateSection('hero')" [class]="darkMode() ? 'text-sm font-medium text-stone-300 hover:text-amber-400 transition-colors' : 'text-sm font-medium text-stone-700 hover:text-amber-700 transition-colors'">Home</a>
-          <a href="#historic-restoration" (click)="navigateSection('historic-restoration')" [class]="darkMode() ? 'text-sm font-medium text-stone-300 hover:text-amber-400 transition-colors' : 'text-sm font-medium text-stone-700 hover:text-amber-700 transition-colors'">Historic Restoration</a>
-          <a href="#home-masonry" (click)="navigateSection('home-masonry')" [class]="darkMode() ? 'text-sm font-medium text-stone-300 hover:text-amber-400 transition-colors' : 'text-sm font-medium text-stone-700 hover:text-amber-700 transition-colors'">Home Masonry</a>
-          <a href="#home-remodeling" (click)="navigateSection('home-remodeling')" [class]="darkMode() ? 'text-sm font-medium text-stone-300 hover:text-amber-400 transition-colors' : 'text-sm font-medium text-stone-700 hover:text-amber-700 transition-colors'">Home Remodeling</a>
-          <a href="#commercial-masonry" (click)="navigateSection('commercial-masonry')" [class]="darkMode() ? 'text-sm font-medium text-stone-300 hover:text-amber-400 transition-colors' : 'text-sm font-medium text-stone-700 hover:text-amber-700 transition-colors'">Commercial Masonry</a>
-          <a href="#gallery" (click)="navigateSection('gallery')" [class]="darkMode() ? 'text-sm font-medium text-stone-300 hover:text-amber-400 transition-colors' : 'text-sm font-medium text-stone-700 hover:text-amber-700 transition-colors'">Work Gallery</a>
-          <a href="#calculator" (click)="navigateSection('calculator')" [class]="darkMode() ? 'text-sm font-medium text-stone-300 hover:text-amber-400 transition-colors' : 'text-sm font-medium text-stone-700 hover:text-amber-700 transition-colors'">Estimate Calculator</a>
-          <a href="/rochester_masonry_market_explorer (1).html" target="_blank" class="px-3 py-1.5 rounded-full text-xs font-bold text-amber-900 bg-amber-400 hover:bg-amber-300 transition-all flex items-center gap-1 shadow-sm">
-            <mat-icon style="font-size: 15px; width: 15px; height: 15px;">insights</mat-icon>
-            Us vs. Competitors
-          </a>
-          <a href="#contact" (click)="navigateSection('contact')" [class]="darkMode() ? 'text-sm font-medium text-stone-300 hover:text-amber-400 transition-colors' : 'text-sm font-medium text-stone-700 hover:text-amber-700 transition-colors'">Contact Us</a>
+        <!-- Consolidated Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-6 xl:space-x-7">
+          <!-- Residential Pull-down Menu Item -->
+          <div
+            class="relative"
+            (mouseenter)="openResidentialDropdown()"
+            (mouseleave)="closeResidentialDropdown()"
+          >
+            <button
+              type="button"
+              (click)="toggleResidentialDropdown()"
+              [attr.aria-expanded]="isResidentialDropdownOpen()"
+              [class]="isResidentialActive()
+                ? (darkMode() ? 'inline-flex items-center gap-1 text-sm font-medium text-amber-400 transition-colors whitespace-nowrap cursor-pointer' : 'inline-flex items-center gap-1 text-sm font-medium text-amber-700 transition-colors whitespace-nowrap cursor-pointer')
+                : (darkMode() ? 'inline-flex items-center gap-1 text-sm font-medium text-stone-300 hover:text-amber-400 transition-colors whitespace-nowrap cursor-pointer' : 'inline-flex items-center gap-1 text-sm font-medium text-stone-700 hover:text-amber-700 transition-colors whitespace-nowrap cursor-pointer')"
+            >
+              <span>Residential</span>
+              <mat-icon
+                style="font-size: 16px; width: 16px; height: 16px;"
+                [class]="isResidentialDropdownOpen() ? 'rotate-180 transition-transform duration-200' : 'transition-transform duration-200'"
+              >expand_more</mat-icon>
+            </button>
+
+            @if (isResidentialDropdownOpen()) {
+              <div class="absolute left-0 top-full pt-2 w-72 z-50">
+                <div [class]="darkMode() ? 'bg-stone-900 border border-stone-700 rounded-xl shadow-2xl py-2 overflow-hidden' : 'bg-white border border-stone-200 rounded-xl shadow-2xl py-2 overflow-hidden'">
+                  @for (tab of residentialTabs; track tab.id) {
+                    <button
+                      type="button"
+                      (click)="navigateSection(tab.id)"
+                      [class]="activePage() === 'home' && activeSection() === tab.id
+                        ? (darkMode() ? 'w-full text-left px-4 py-2.5 flex items-start gap-3 bg-stone-800 transition-colors' : 'w-full text-left px-4 py-2.5 flex items-start gap-3 bg-amber-50 transition-colors')
+                        : (darkMode() ? 'w-full text-left px-4 py-2.5 flex items-start gap-3 hover:bg-stone-800 transition-colors' : 'w-full text-left px-4 py-2.5 flex items-start gap-3 hover:bg-amber-50 transition-colors')"
+                    >
+                      <mat-icon
+                        class="text-amber-500 mt-0.5 flex-shrink-0"
+                        style="font-size: 17px; width: 17px; height: 17px;"
+                      >{{ tab.icon }}</mat-icon>
+                      <div class="min-w-0">
+                        <div [class]="darkMode() ? 'text-xs font-semibold text-stone-100' : 'text-xs font-semibold text-stone-900'">
+                          {{ tab.label }}
+                        </div>
+                        <div [class]="darkMode() ? 'text-[11px] text-stone-400 truncate' : 'text-[11px] text-stone-500 truncate'">
+                          {{ tab.desc }}
+                        </div>
+                      </div>
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+          <a
+            href="#commercial-masonry"
+            (click)="navigateSection('commercial-masonry'); $event.preventDefault()"
+            [class]="activePage() === 'home' && activeSection() === 'commercial-masonry'
+              ? (darkMode() ? 'text-sm font-medium text-amber-400 transition-colors whitespace-nowrap' : 'text-sm font-medium text-amber-700 transition-colors whitespace-nowrap')
+              : (darkMode() ? 'text-sm font-medium text-stone-300 hover:text-amber-400 transition-colors whitespace-nowrap' : 'text-sm font-medium text-stone-700 hover:text-amber-700 transition-colors whitespace-nowrap')"
+          >Commercial Masonry</a>
+
+          <a
+            href="#gallery"
+            (click)="navigateSection('gallery'); $event.preventDefault()"
+            [class]="activePage() === 'home' && activeSection() === 'gallery'
+              ? (darkMode() ? 'text-sm font-medium text-amber-400 transition-colors whitespace-nowrap' : 'text-sm font-medium text-amber-700 transition-colors whitespace-nowrap')
+              : (darkMode() ? 'text-sm font-medium text-stone-300 hover:text-amber-400 transition-colors whitespace-nowrap' : 'text-sm font-medium text-stone-700 hover:text-amber-700 transition-colors whitespace-nowrap')"
+          >Work Gallery</a>
+
+          <a
+            href="#calculator"
+            (click)="navigateSection('calculator'); $event.preventDefault()"
+            [class]="activePage() === 'home' && activeSection() === 'calculator'
+              ? (darkMode() ? 'text-sm font-medium text-amber-400 transition-colors whitespace-nowrap' : 'text-sm font-medium text-amber-700 transition-colors whitespace-nowrap')
+              : (darkMode() ? 'text-sm font-medium text-stone-300 hover:text-amber-400 transition-colors whitespace-nowrap' : 'text-sm font-medium text-stone-700 hover:text-amber-700 transition-colors whitespace-nowrap')"
+          >Estimate Calculator</a>
+
+          <!-- Us vs. Competitors Dropdown Menu Item -->
+          <div
+            class="relative"
+            (mouseenter)="openCompetitorsDropdown()"
+            (mouseleave)="closeCompetitorsDropdown()"
+          >
+            <div class="inline-flex items-center gap-0.5">
+              <button
+                type="button"
+                (click)="openCompetitorsPage('top')"
+                [class]="activePage() === 'competitors'
+                  ? (darkMode() ? 'text-sm font-medium text-amber-400 transition-colors whitespace-nowrap cursor-pointer' : 'text-sm font-medium text-amber-700 transition-colors whitespace-nowrap cursor-pointer')
+                  : (darkMode() ? 'text-sm font-medium text-stone-300 hover:text-amber-400 transition-colors whitespace-nowrap cursor-pointer' : 'text-sm font-medium text-stone-700 hover:text-amber-700 transition-colors whitespace-nowrap cursor-pointer')"
+              >
+                Us vs. Competitors
+              </button>
+              <button
+                type="button"
+                (click)="toggleCompetitorsDropdown()"
+                aria-label="Toggle Us vs. Competitors dropdown"
+                [attr.aria-expanded]="isCompetitorsDropdownOpen()"
+                [class]="activePage() === 'competitors'
+                  ? (darkMode() ? 'inline-flex items-center text-amber-400 transition-colors cursor-pointer' : 'inline-flex items-center text-amber-700 transition-colors cursor-pointer')
+                  : (darkMode() ? 'inline-flex items-center text-stone-400 hover:text-amber-400 transition-colors cursor-pointer' : 'inline-flex items-center text-stone-500 hover:text-amber-700 transition-colors cursor-pointer')"
+              >
+                <mat-icon
+                  style="font-size: 16px; width: 16px; height: 16px;"
+                  [class]="isCompetitorsDropdownOpen() ? 'rotate-180 transition-transform duration-200' : 'transition-transform duration-200'"
+                >expand_more</mat-icon>
+              </button>
+            </div>
+
+            @if (isCompetitorsDropdownOpen()) {
+              <div class="absolute left-0 top-full pt-2 w-72 z-50">
+                <div [class]="darkMode() ? 'bg-stone-900 border border-stone-700 rounded-xl shadow-2xl py-2 overflow-hidden' : 'bg-white border border-stone-200 rounded-xl shadow-2xl py-2 overflow-hidden'">
+                  @for (tab of competitorReportTabs; track tab.id) {
+                    <button
+                      type="button"
+                      (click)="openCompetitorsPage(tab.id)"
+                      [class]="darkMode()
+                        ? 'w-full text-left px-4 py-2.5 flex items-start gap-3 hover:bg-stone-800 transition-colors'
+                        : 'w-full text-left px-4 py-2.5 flex items-start gap-3 hover:bg-amber-50 transition-colors'"
+                    >
+                      <mat-icon
+                        class="text-amber-500 mt-0.5 flex-shrink-0"
+                        style="font-size: 17px; width: 17px; height: 17px;"
+                      >{{ tab.icon }}</mat-icon>
+                      <div class="min-w-0">
+                        <div [class]="darkMode() ? 'text-xs font-semibold text-stone-100' : 'text-xs font-semibold text-stone-900'">
+                          {{ tab.label }}
+                        </div>
+                        <div [class]="darkMode() ? 'text-[11px] text-stone-400 truncate' : 'text-[11px] text-stone-500 truncate'">
+                          {{ tab.desc }}
+                        </div>
+                      </div>
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
         </nav>
 
-        <!-- Call Action & Mobile Theme Toggle Button -->
-        <div class="flex items-center gap-3">
+        <!-- Top Right: Contact Us + Phone Line Underneath & Mobile Actions -->
+        <div class="flex items-center gap-3 flex-shrink-0">
+          <div class="hidden md:flex flex-col items-end justify-center leading-tight">
+            <a
+              href="#contact"
+              (click)="navigateSection('contact'); $event.preventDefault()"
+              [class]="activePage() === 'home' && activeSection() === 'contact'
+                ? (darkMode() ? 'text-sm font-semibold text-amber-400 transition-colors whitespace-nowrap' : 'text-sm font-semibold text-amber-700 transition-colors whitespace-nowrap')
+                : (darkMode() ? 'text-sm font-medium text-stone-200 hover:text-amber-400 transition-colors whitespace-nowrap' : 'text-sm font-medium text-stone-800 hover:text-amber-700 transition-colors whitespace-nowrap')"
+            >
+              Contact Us
+            </a>
+            <a
+              href="tel:5852613180"
+              [class]="darkMode() ? 'text-xs font-medium text-amber-400/90 hover:text-amber-300 transition-colors whitespace-nowrap mt-0.5' : 'text-xs font-medium text-stone-600 hover:text-amber-700 transition-colors whitespace-nowrap mt-0.5'"
+            >
+              585-261-3180
+            </a>
+          </div>
+
           <button 
             (click)="toggleDarkMode()" 
             type="button"
@@ -84,14 +231,15 @@
             <mat-icon>{{ darkMode() ? 'wb_sunny' : 'dark_mode' }}</mat-icon>
           </button>
 
-          <a href="tel:5852613180" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-amber-700 hover:bg-amber-800 transition-all shadow-sm hover:shadow-md transform hover:-translate-y-0.5">
-            <mat-icon class="mr-2 text-sm" style="font-size: 18px; width: 18px; height: 18px;">phone</mat-icon>
-            585-261-3180
-          </a>
-
           <!-- Mobile Menu Button -->
           <div class="lg:hidden flex items-center">
-            <button (click)="toggleMobileMenu()" [class]="darkMode() ? 'p-2 text-stone-300 hover:text-white focus:outline-none' : 'p-2 text-stone-700 hover:text-stone-900 focus:outline-none'">
+            <button
+              type="button"
+              (click)="toggleMobileMenu()"
+              aria-label="Toggle navigation menu"
+              [attr.aria-expanded]="isMobileMenuOpen()"
+              [class]="darkMode() ? 'p-2 text-stone-300 hover:text-white focus:outline-none' : 'p-2 text-stone-700 hover:text-stone-900 focus:outline-none'"
+            >
               <mat-icon>{{ isMobileMenuOpen() ? 'close' : 'menu' }}</mat-icon>
             </button>
           </div>
@@ -102,27 +250,82 @@
     <!-- Mobile Drawer -->
     @if (isMobileMenuOpen()) {
       <div [class]="darkMode() ? 'lg:hidden bg-stone-900 border-b border-stone-800 px-4 pt-3 pb-6 space-y-3' : 'lg:hidden bg-stone-100 border-b border-stone-300 px-4 pt-3 pb-6 space-y-3'">
-        <a href="#hero" (click)="navigateSection('hero')" [class]="darkMode() ? 'block px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'block px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'">Home</a>
-        <a href="#historic-restoration" (click)="navigateSection('historic-restoration')" [class]="darkMode() ? 'block px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'block px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'">Historic Restoration</a>
-        <a href="#home-masonry" (click)="navigateSection('home-masonry')" [class]="darkMode() ? 'block px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'block px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'">Home Masonry</a>
-        <a href="#home-remodeling" (click)="navigateSection('home-remodeling')" [class]="darkMode() ? 'block px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'block px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'">Home Remodeling</a>
-        <a href="#commercial-masonry" (click)="navigateSection('commercial-masonry')" [class]="darkMode() ? 'block px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'block px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'">Commercial Masonry</a>
-        <a href="#gallery" (click)="navigateSection('gallery')" [class]="darkMode() ? 'block px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'block px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'">Work Gallery</a>
-        <a href="#calculator" (click)="navigateSection('calculator')" [class]="darkMode() ? 'block px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'block px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'">Estimate Calculator</a>
-        <a href="/rochester_masonry_market_explorer (1).html" target="_blank" class="block px-3 py-2.5 text-base font-bold text-amber-400 bg-amber-950/60 border border-amber-800/80 rounded-md flex items-center justify-between">
-          <span>Us vs. Competitors Report</span>
-          <mat-icon class="text-sm">open_in_new</mat-icon>
-        </a>
-        <a href="#about" (click)="navigateSection('about')" [class]="darkMode() ? 'block px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'block px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'">About Clark & Wolcott</a>
-        <a href="#contact" (click)="navigateSection('contact')" [class]="darkMode() ? 'block px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'block px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'">Contact Us</a>
+        <!-- Mobile Residential Dropdown Group -->
+        <div>
+          <button
+            type="button"
+            (click)="toggleMobileResidential()"
+            [attr.aria-expanded]="isMobileResidentialOpen()"
+            [class]="darkMode() ? 'w-full flex items-center justify-between px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'w-full flex items-center justify-between px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'"
+          >
+            <span>Residential</span>
+            <mat-icon [class]="isMobileResidentialOpen() ? 'rotate-180 transition-transform duration-200' : 'transition-transform duration-200'">expand_more</mat-icon>
+          </button>
+          @if (isMobileResidentialOpen()) {
+            <div [class]="darkMode() ? 'ml-4 mt-1 pl-3 border-l border-stone-700 space-y-1' : 'ml-4 mt-1 pl-3 border-l border-stone-300 space-y-1'">
+              @for (tab of residentialTabs; track tab.id) {
+                <button
+                  type="button"
+                  (click)="navigateSection(tab.id)"
+                  [class]="darkMode() ? 'w-full text-left px-3 py-1.5 text-sm text-stone-300 hover:text-amber-400 hover:bg-stone-800 rounded-md flex items-center gap-2' : 'w-full text-left px-3 py-1.5 text-sm text-stone-700 hover:text-amber-700 hover:bg-stone-200 rounded-md flex items-center gap-2'"
+                >
+                  <mat-icon style="font-size: 16px; width: 16px; height: 16px;" class="text-amber-500">{{ tab.icon }}</mat-icon>
+                  <span>{{ tab.label }}</span>
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <a href="#commercial-masonry" (click)="navigateSection('commercial-masonry'); $event.preventDefault()" [class]="darkMode() ? 'block px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'block px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'">Commercial Masonry</a>
+        <a href="#gallery" (click)="navigateSection('gallery'); $event.preventDefault()" [class]="darkMode() ? 'block px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'block px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'">Work Gallery</a>
+        <a href="#calculator" (click)="navigateSection('calculator'); $event.preventDefault()" [class]="darkMode() ? 'block px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'block px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'">Estimate Calculator</a>
+
+        <!-- Mobile Us vs. Competitors Dropdown Group -->
+        <div>
+          <div class="flex items-center justify-between">
+            <button
+              type="button"
+              (click)="openCompetitorsPage('top')"
+              [class]="darkMode() ? 'flex-1 text-left px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'flex-1 text-left px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'"
+            >
+              Us vs. Competitors
+            </button>
+            <button
+              type="button"
+              (click)="toggleMobileCompetitors()"
+              aria-label="Expand Us vs. Competitors tabs"
+              [class]="darkMode() ? 'p-2 text-stone-300 hover:text-amber-400 rounded-md' : 'p-2 text-stone-700 hover:text-amber-700 rounded-md'"
+            >
+              <mat-icon [class]="isMobileCompetitorsOpen() ? 'rotate-180 transition-transform duration-200' : 'transition-transform duration-200'">expand_more</mat-icon>
+            </button>
+          </div>
+          @if (isMobileCompetitorsOpen()) {
+            <div [class]="darkMode() ? 'ml-4 mt-1 pl-3 border-l border-stone-700 space-y-1' : 'ml-4 mt-1 pl-3 border-l border-stone-300 space-y-1'">
+              @for (tab of competitorReportTabs; track tab.id) {
+                <button
+                  type="button"
+                  (click)="openCompetitorsPage(tab.id)"
+                  [class]="darkMode() ? 'w-full text-left px-3 py-1.5 text-sm text-stone-300 hover:text-amber-400 hover:bg-stone-800 rounded-md flex items-center gap-2' : 'w-full text-left px-3 py-1.5 text-sm text-stone-700 hover:text-amber-700 hover:bg-stone-200 rounded-md flex items-center gap-2'"
+                >
+                  <mat-icon style="font-size: 16px; width: 16px; height: 16px;" class="text-amber-500">{{ tab.icon }}</mat-icon>
+                  <span>{{ tab.label }}</span>
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <a href="#about" (click)="navigateSection('about'); $event.preventDefault()" [class]="darkMode() ? 'block px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'block px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'">About Clark & Wolcott</a>
+        <a href="#contact" (click)="navigateSection('contact'); $event.preventDefault()" [class]="darkMode() ? 'block px-3 py-2 text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-stone-800 rounded-md' : 'block px-3 py-2 text-base font-medium text-stone-800 hover:text-amber-700 hover:bg-stone-200 rounded-md'">Contact Us</a>
         
         <div [class]="darkMode() ? 'pt-3 border-t border-stone-800 flex flex-col gap-2' : 'pt-3 border-t border-stone-300 flex flex-col gap-2'">
           <button (click)="toggleDarkMode()" type="button" class="w-full flex items-center justify-center px-4 py-2.5 bg-stone-800 text-stone-200 border border-stone-700 font-semibold text-sm rounded-lg">
             <mat-icon class="mr-2">{{ darkMode() ? 'wb_sunny' : 'dark_mode' }}</mat-icon>
             Switch to {{ darkMode() ? 'Light Mode' : 'Dark Mode' }}
           </button>
-          <a href="tel:5852613180" class="flex items-center justify-center px-4 py-3 bg-amber-700 text-white font-semibold text-sm rounded-lg shadow-sm">
-            <mat-icon class="mr-2">phone</mat-icon>
+          <a href="tel:5852613180" [class]="darkMode() ? 'flex items-center justify-center px-4 py-2.5 text-amber-400 font-semibold text-sm hover:underline' : 'flex items-center justify-center px-4 py-2.5 text-amber-800 font-semibold text-sm hover:underline'">
+            <mat-icon class="mr-2" style="font-size: 18px; width: 18px; height: 18px;">phone</mat-icon>
             Call Clark & Wolcott: 585-261-3180
           </a>
         </div>
@@ -131,7 +334,7 @@
   </header>
 
   <!-- Contextual Breadcrumb Sub-Bar -->
-  <div [class]="darkMode() ? 'bg-stone-900/95 border-b border-stone-800 text-stone-300 backdrop-blur-md text-xs py-2.5 px-4 sticky top-[73px] z-40 transition-colors shadow-sm' : 'bg-stone-100/95 border-b border-stone-300 text-stone-600 backdrop-blur-md text-xs py-2.5 px-4 sticky top-[73px] z-40 transition-colors shadow-sm'">
+  <div [class]="darkMode() ? 'bg-stone-900/95 border-b border-stone-800 text-stone-300 backdrop-blur-md text-xs py-2.5 px-4 sticky top-20 z-30 transition-colors shadow-sm' : 'bg-stone-100/95 border-b border-stone-300 text-stone-600 backdrop-blur-md text-xs py-2.5 px-4 sticky top-20 z-30 transition-colors shadow-sm'">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
       <nav aria-label="Breadcrumb" class="flex items-center space-x-1 sm:space-x-2 overflow-x-auto no-scrollbar py-0.5">
         @for (crumb of breadcrumbs(); track $index; let last = $last) {
@@ -141,7 +344,7 @@
           @if (!last && crumb.target) {
             <a 
               [href]="crumb.target" 
-              (click)="navigateSection(crumb.target.replace('#', ''))"
+              (click)="navigateBreadcrumb(crumb.target); $event.preventDefault()"
               [class]="darkMode() ? 'inline-flex items-center gap-1 font-medium hover:text-amber-400 text-stone-400 transition-colors whitespace-nowrap' : 'inline-flex items-center gap-1 font-medium hover:text-amber-800 text-stone-600 transition-colors whitespace-nowrap'"
             >
               @if (crumb.icon) {
@@ -168,6 +371,9 @@
   </div>
 
   <main class="flex-grow">
+    @if (activePage() === 'competitors') {
+      <app-market-report [darkMode]="darkMode()" (navigateHome)="navigateSection($event)"></app-market-report>
+    } @else {
     <!-- Hero Banner -->
     <section id="hero" class="relative min-h-[640px] lg:min-h-[720px] flex items-center justify-center overflow-hidden bg-stone-950 text-white">
       <div class="absolute inset-0 z-0">
@@ -198,15 +404,15 @@
 
         <!-- CTA Action Buttons -->
         <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
-          <a href="#calculator" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full text-base font-semibold text-stone-950 bg-amber-400 hover:bg-amber-300 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5">
+          <a href="#calculator" (click)="navigateSection('calculator'); $event.preventDefault()" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full text-base font-semibold text-stone-950 bg-amber-400 hover:bg-amber-300 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5">
             <mat-icon class="mr-2">calculate</mat-icon>
             Calculate Estimate
           </a>
-          <a href="/rochester_masonry_market_explorer (1).html" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full text-base font-bold text-amber-300 bg-amber-950/80 hover:bg-amber-900 border border-amber-600/60 backdrop-blur-sm transition-all duration-300 shadow-lg transform hover:-translate-y-0.5">
+          <button type="button" (click)="openCompetitorsPage('top')" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full text-base font-bold text-amber-300 bg-amber-950/80 hover:bg-amber-900 border border-amber-600/60 backdrop-blur-sm transition-all duration-300 shadow-lg transform hover:-translate-y-0.5 cursor-pointer">
             <mat-icon class="mr-2">analytics</mat-icon>
             Us vs. Competitors Report
-          </a>
-          <a href="#gallery" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full text-base font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-sm transition-all duration-300">
+          </button>
+          <a href="#gallery" (click)="navigateSection('gallery'); $event.preventDefault()" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full text-base font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-sm transition-all duration-300">
             <mat-icon class="mr-2">photo_library</mat-icon>
             View Work Portfolio
           </a>
@@ -258,7 +464,7 @@
     </section>
 
     <!-- Historic Restoration Focus Section -->
-    <section id="historic-restoration" [class]="darkMode() ? 'py-20 bg-stone-900 text-stone-100 border-t border-stone-800' : 'py-20 bg-stone-900 text-stone-100'">
+    <section id="historic-restoration" class="py-20 bg-stone-900 text-stone-100 scroll-mt-32" [class.border-t]="darkMode()" [class.border-stone-800]="darkMode()">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div class="lg:col-span-6 space-y-6">
@@ -296,7 +502,7 @@
             </div>
 
             <div class="pt-4 flex items-center gap-4">
-              <a href="#calculator" (click)="calcService.set('historic')" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm transition-colors shadow-md">
+              <a href="#calculator" (click)="estimateService('historic'); $event.preventDefault()" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm transition-colors shadow-md">
                 <mat-icon class="mr-2">calculate</mat-icon>
                 Estimate Historic Restoration
               </a>
@@ -310,6 +516,7 @@
                 <img 
                   src="/images/Historic Restoration/420027_565074536849778_301498888_n.jpg" 
                   alt="Historic Chimney Restoration" 
+                  loading="lazy"
                   referrerpolicy="no-referrer"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -323,6 +530,7 @@
                 <img 
                   src="/images/Historic Restoration/580923_565074843516414_1752540905_n.jpg" 
                   alt="Period Brickwork" 
+                  loading="lazy"
                   referrerpolicy="no-referrer"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -337,6 +545,7 @@
                 <img 
                   src="/images/Historic Restoration/531727_565074726849759_393066758_n.jpg" 
                   alt="Landmark Brick Repointing" 
+                  loading="lazy"
                   referrerpolicy="no-referrer"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -349,6 +558,7 @@
                 <img 
                   src="/images/Historic Restoration/734637_565074650183100_1858353338_n.jpg" 
                   alt="Historic Stonework" 
+                  loading="lazy"
                   referrerpolicy="no-referrer"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -363,30 +573,30 @@
     </section>
 
     <!-- Home Masonry Section -->
-    <section id="home-masonry" [class]="darkMode() ? 'py-20 bg-stone-950 text-stone-100 border-t border-stone-800' : 'py-20 bg-stone-100 text-stone-900 border-t border-stone-200'">
+    <section id="home-masonry" [class]="darkMode() ? 'py-20 bg-stone-950 text-stone-100 border-t border-stone-800 scroll-mt-32' : 'py-20 bg-stone-100 text-stone-900 border-t border-stone-200 scroll-mt-32'">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div class="lg:col-span-6 order-2 lg:order-1 grid grid-cols-2 gap-4">
             <div class="space-y-4">
-              <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 dark:border-stone-800 shadow-md">
-                <img src="/images/Home Masonry/photo_1201688573188368.jpg" alt="Natural Stone Patio" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+              <div [class]="darkMode() ? 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-800 shadow-md' : 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 shadow-md'">
+                <img src="/images/Home Masonry/photo_1201688573188368.jpg" alt="Natural Stone Patio" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
               </div>
-              <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 dark:border-stone-800 shadow-md">
-                <img src="/images/Home Masonry/photo_1202792723077953.jpg" alt="Retaining Wall" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+              <div [class]="darkMode() ? 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-800 shadow-md' : 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 shadow-md'">
+                <img src="/images/Home Masonry/photo_1202792723077953.jpg" alt="Retaining Wall" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
               </div>
             </div>
             <div class="space-y-4 pt-6">
-              <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 dark:border-stone-800 shadow-md">
-                <img src="/images/Home Masonry/photo_1201688606521698.jpg" alt="Brick Entryway Steps" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+              <div [class]="darkMode() ? 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-800 shadow-md' : 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 shadow-md'">
+                <img src="/images/Home Masonry/photo_1201688606521698.jpg" alt="Brick Entryway Steps" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
               </div>
-              <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 dark:border-stone-800 shadow-md">
-                <img src="/images/Home Masonry/photo_1203395639684328.jpg" alt="Custom Brick Fireplace" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+              <div [class]="darkMode() ? 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-800 shadow-md' : 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 shadow-md'">
+                <img src="/images/Home Masonry/photo_1203395639684328.jpg" alt="Custom Brick Fireplace" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
               </div>
             </div>
           </div>
 
           <div class="lg:col-span-6 order-1 lg:order-2 space-y-6">
-            <div class="inline-flex items-center gap-2 text-amber-700 dark:text-amber-400 text-xs font-semibold uppercase tracking-widest">
+            <div [class]="darkMode() ? 'inline-flex items-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-widest' : 'inline-flex items-center gap-2 text-amber-700 text-xs font-semibold uppercase tracking-widest'">
               <mat-icon class="text-sm">home</mat-icon>
               Residential Craftsmanship
             </div>
@@ -417,7 +627,7 @@
             </ul>
 
             <div class="pt-2">
-              <a href="#calculator" (click)="calcService.set('residential')" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-amber-700 hover:bg-amber-800 text-white font-semibold text-sm transition-colors shadow-md">
+              <a href="#calculator" (click)="estimateService('residential'); $event.preventDefault()" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-amber-700 hover:bg-amber-800 text-white font-semibold text-sm transition-colors shadow-md">
                 <mat-icon class="mr-2">calculate</mat-icon>
                 Estimate Home Masonry Project
               </a>
@@ -428,11 +638,11 @@
     </section>
 
     <!-- Home Remodeling Section -->
-    <section id="home-remodeling" [class]="darkMode() ? 'py-20 bg-stone-900 text-stone-100 border-t border-stone-800' : 'py-20 bg-stone-50 text-stone-900 border-t border-stone-200'">
+    <section id="home-remodeling" [class]="darkMode() ? 'py-20 bg-stone-900 text-stone-100 border-t border-stone-800 scroll-mt-32' : 'py-20 bg-stone-50 text-stone-900 border-t border-stone-200 scroll-mt-32'">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div class="lg:col-span-6 space-y-6">
-            <div class="inline-flex items-center gap-2 text-amber-700 dark:text-amber-400 text-xs font-semibold uppercase tracking-widest">
+            <div [class]="darkMode() ? 'inline-flex items-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-widest' : 'inline-flex items-center gap-2 text-amber-700 text-xs font-semibold uppercase tracking-widest'">
               <mat-icon class="text-sm">architecture</mat-icon>
               Structural Transformations
             </div>
@@ -446,17 +656,17 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div [class]="darkMode() ? 'bg-stone-800 p-5 rounded-xl border border-stone-700' : 'bg-white p-5 rounded-xl border border-stone-200 shadow-sm'">
                 <h4 class="font-serif font-semibold text-base text-amber-600 mb-1">Stone Veneer Facades</h4>
-                <p class="text-xs text-stone-400 dark:text-stone-300">Exterior stone facade conversions and interior floor-to-ceiling fireplace hearth wraps.</p>
+                <p [class]="darkMode() ? 'text-xs text-stone-300' : 'text-xs text-stone-600'">Exterior stone facade conversions and interior floor-to-ceiling fireplace hearth wraps.</p>
               </div>
 
               <div [class]="darkMode() ? 'bg-stone-800 p-5 rounded-xl border border-stone-700' : 'bg-white p-5 rounded-xl border border-stone-200 shadow-sm'">
                 <h4 class="font-serif font-semibold text-base text-amber-600 mb-1">House Raising & Support</h4>
-                <p class="text-xs text-stone-400 dark:text-stone-300">Masonry pier construction, beam support underpinnings, and basement wall stabilization.</p>
+                <p [class]="darkMode() ? 'text-xs text-stone-300' : 'text-xs text-stone-600'">Masonry pier construction, beam support underpinnings, and basement wall stabilization.</p>
               </div>
             </div>
 
             <div class="pt-2">
-              <a href="#calculator" (click)="calcService.set('remodeling')" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-amber-700 hover:bg-amber-800 text-white font-semibold text-sm transition-colors shadow-md">
+              <a href="#calculator" (click)="estimateService('remodeling'); $event.preventDefault()" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-amber-700 hover:bg-amber-800 text-white font-semibold text-sm transition-colors shadow-md">
                 <mat-icon class="mr-2">calculate</mat-icon>
                 Estimate Remodeling Project
               </a>
@@ -464,17 +674,17 @@
           </div>
 
           <div class="lg:col-span-6 grid grid-cols-2 gap-4">
-            <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 dark:border-stone-800 shadow-md">
-              <img src="/images/Home Remodeling/photo_1124788804211679.jpg" alt="Masonry Addition Remodel" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+            <div [class]="darkMode() ? 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-800 shadow-md' : 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 shadow-md'">
+              <img src="/images/Home Remodeling/photo_1124788804211679.jpg" alt="Masonry Addition Remodel" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
             </div>
-            <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 dark:border-stone-800 shadow-md">
-              <img src="/images/Home Remodeling/photo_1124788820878344.jpg" alt="Interior Stone Accent Wall" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+            <div [class]="darkMode() ? 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-800 shadow-md' : 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 shadow-md'">
+              <img src="/images/Home Remodeling/photo_1124788820878344.jpg" alt="Interior Stone Accent Wall" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
             </div>
-            <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 dark:border-stone-800 shadow-md">
-              <img src="/images/Home Remodeling/photo_1124788854211674.jpg" alt="Entryway Remodel" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+            <div [class]="darkMode() ? 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-800 shadow-md' : 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 shadow-md'">
+              <img src="/images/Home Remodeling/photo_1124788854211674.jpg" alt="Entryway Remodel" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
             </div>
-            <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 dark:border-stone-800 shadow-md">
-              <img src="/images/Home Remodeling/photo_1124788874211672.jpg" alt="Home Exterior Transformation" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+            <div [class]="darkMode() ? 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-800 shadow-md' : 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 shadow-md'">
+              <img src="/images/Home Remodeling/photo_1124788874211672.jpg" alt="Home Exterior Transformation" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
             </div>
           </div>
         </div>
@@ -482,30 +692,30 @@
     </section>
 
     <!-- Commercial Masonry Section -->
-    <section id="commercial-masonry" [class]="darkMode() ? 'py-20 bg-stone-950 text-stone-100 border-t border-stone-800' : 'py-20 bg-stone-100 text-stone-900 border-t border-stone-200'">
+    <section id="commercial-masonry" [class]="darkMode() ? 'py-20 bg-stone-950 text-stone-100 border-t border-stone-800 scroll-mt-32' : 'py-20 bg-stone-100 text-stone-900 border-t border-stone-200 scroll-mt-32'">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div class="lg:col-span-6 order-2 lg:order-1 grid grid-cols-2 gap-4">
             <div class="space-y-4">
-              <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 dark:border-stone-800 shadow-md">
-                <img src="/images/Commercial Masonry/photo_565078396849392.jpg" alt="Commercial Storefront Restoration" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+              <div [class]="darkMode() ? 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-800 shadow-md' : 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 shadow-md'">
+                <img src="/images/Commercial Masonry/photo_565078396849392.jpg" alt="Commercial Storefront Restoration" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
               </div>
-              <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 dark:border-stone-800 shadow-md">
-                <img src="/images/Commercial Masonry/photo_565078616849370.jpg" alt="CMU Block Construction" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+              <div [class]="darkMode() ? 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-800 shadow-md' : 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 shadow-md'">
+                <img src="/images/Commercial Masonry/photo_565078616849370.jpg" alt="CMU Block Construction" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
               </div>
             </div>
             <div class="space-y-4 pt-6">
-              <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 dark:border-stone-800 shadow-md">
-                <img src="/images/Commercial Masonry/photo_565078466849385.jpg" alt="Institutional Church Stone Restoration" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+              <div [class]="darkMode() ? 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-800 shadow-md' : 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 shadow-md'">
+                <img src="/images/Commercial Masonry/photo_565078466849385.jpg" alt="Institutional Church Stone Restoration" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
               </div>
-              <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 dark:border-stone-800 shadow-md">
-                <img src="/images/Commercial Masonry/photo_565078683516030.jpg" alt="Parapet Wall Repair" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+              <div [class]="darkMode() ? 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-800 shadow-md' : 'aspect-[4/3] rounded-2xl overflow-hidden border border-stone-300 shadow-md'">
+                <img src="/images/Commercial Masonry/photo_565078683516030.jpg" alt="Parapet Wall Repair" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
               </div>
             </div>
           </div>
 
           <div class="lg:col-span-6 order-1 lg:order-2 space-y-6">
-            <div class="inline-flex items-center gap-2 text-amber-700 dark:text-amber-400 text-xs font-semibold uppercase tracking-widest">
+            <div [class]="darkMode() ? 'inline-flex items-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-widest' : 'inline-flex items-center gap-2 text-amber-700 text-xs font-semibold uppercase tracking-widest'">
               <mat-icon class="text-sm">business</mat-icon>
               Commercial & Institutional Services
             </div>
@@ -536,7 +746,7 @@
             </ul>
 
             <div class="pt-2">
-              <a href="#calculator" (click)="calcService.set('commercial')" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-amber-700 hover:bg-amber-800 text-white font-semibold text-sm transition-colors shadow-md">
+              <a href="#calculator" (click)="estimateService('commercial'); $event.preventDefault()" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-amber-700 hover:bg-amber-800 text-white font-semibold text-sm transition-colors shadow-md">
                 <mat-icon class="mr-2">calculate</mat-icon>
                 Estimate Commercial Project
               </a>
@@ -547,10 +757,10 @@
     </section>
 
     <!-- Services Section -->
-    <section id="services" [class]="darkMode() ? 'py-24 bg-stone-950 text-stone-100 border-t border-stone-800' : 'py-24 bg-stone-100 text-stone-900 border-t border-stone-200'">
+    <section id="services" [class]="darkMode() ? 'py-24 bg-stone-950 text-stone-100 border-t border-stone-800 scroll-mt-32' : 'py-24 bg-stone-100 text-stone-900 border-t border-stone-200 scroll-mt-32'">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-16">
-          <span class="text-xs font-bold tracking-widest text-amber-700 dark:text-amber-400 uppercase mb-2 block">Our Full Spectrum Expertise</span>
+          <span [class]="darkMode() ? 'text-xs font-bold tracking-widest text-amber-400 uppercase mb-2 block' : 'text-xs font-bold tracking-widest text-amber-700 uppercase mb-2 block'">Our Full Spectrum Expertise</span>
           <h2 [class]="darkMode() ? 'text-3xl sm:text-4xl font-serif font-bold text-white' : 'text-3xl sm:text-4xl font-serif font-bold text-stone-900'">Masonry & Construction Services</h2>
           <p [class]="darkMode() ? 'text-stone-300 mt-3 font-light' : 'text-stone-600 mt-3 font-light'">
             Comprehensive residential, commercial, and restoration services backed by 35 years of trusted field experience.
@@ -579,7 +789,7 @@
               </div>
 
               <div [class]="darkMode() ? 'pt-4 border-t border-stone-800 flex items-center justify-between' : 'pt-4 border-t border-stone-100 flex items-center justify-between'">
-                <a href="#calculator" (click)="calcService.set(service.id)" class="text-xs font-semibold text-amber-500 hover:text-amber-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                <a href="#calculator" (click)="estimateService(service.id); $event.preventDefault()" class="text-xs font-semibold text-amber-500 hover:text-amber-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                   Estimate this service &rarr;
                 </a>
               </div>
@@ -590,11 +800,11 @@
     </section>
 
     <!-- Work Gallery Section (Interactive Filter & Lightbox) -->
-    <section id="gallery" [class]="darkMode() ? 'py-24 bg-stone-900 text-stone-100 border-t border-stone-800' : 'py-24 bg-stone-50 text-stone-900 border-t border-stone-200'">
+    <section id="gallery" [class]="darkMode() ? 'py-24 bg-stone-900 text-stone-100 border-t border-stone-800 scroll-mt-32' : 'py-24 bg-stone-50 text-stone-900 border-t border-stone-200 scroll-mt-32'">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <span class="text-xs font-bold tracking-widest text-amber-700 dark:text-amber-400 uppercase mb-2 block">Our Craftsmanship in Action</span>
+            <span [class]="darkMode() ? 'text-xs font-bold tracking-widest text-amber-400 uppercase mb-2 block' : 'text-xs font-bold tracking-widest text-amber-700 uppercase mb-2 block'">Our Craftsmanship in Action</span>
             <h2 [class]="darkMode() ? 'text-3xl sm:text-4xl font-serif font-bold text-white' : 'text-3xl sm:text-4xl font-serif font-bold text-stone-900'">Work Gallery Portfolio</h2>
             <p [class]="darkMode() ? 'text-stone-300 mt-2 font-light' : 'text-stone-600 mt-2 font-light'">Explore real projects completed by Clark & Wolcott across Rochester & Upstate New York.</p>
           </div>
@@ -638,7 +848,7 @@
 
             <button 
               (click)="setCategory('gallery')" 
-              [class]="activeCategory() === 'gallery' ? 'px-4 py-2 rounded-full text-xs font-semibold bg-stone-900 text-white shadow-sm' : 'px-4 py-2 rounded-full text-xs font-semibold bg-stone-200 text-stone-700 hover:bg-stone-300 transition-colors'"
+              [class]="activeCategory() === 'gallery' ? (darkMode() ? 'px-4 py-2 rounded-full text-xs font-semibold bg-amber-600 text-white shadow-sm' : 'px-4 py-2 rounded-full text-xs font-semibold bg-stone-900 text-white shadow-sm') : (darkMode() ? 'px-4 py-2 rounded-full text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition-colors' : 'px-4 py-2 rounded-full text-xs font-semibold bg-stone-200 text-stone-700 hover:bg-stone-300 transition-colors')"
             >
               Specialty Crafts
             </button>
@@ -646,7 +856,7 @@
         </div>
 
         <!-- Interactive Before & After Restoration Comparison Section -->
-        <div id="before-after" class="mb-16">
+        <div id="before-after" class="mb-16 scroll-mt-32">
           <app-before-after-slider [projectId]="activeBeforeAfterProjectId()"></app-before-after-slider>
         </div>
 
@@ -656,7 +866,7 @@
             <button 
               type="button"
               (click)="openLightbox(item)" 
-              class="text-left w-full group relative bg-stone-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer border border-stone-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              [class]="darkMode() ? 'text-left w-full group relative bg-stone-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer border border-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500' : 'text-left w-full group relative bg-stone-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer border border-stone-200 focus:outline-none focus:ring-2 focus:ring-amber-500'"
             >
               @if (item.hasBeforeAfter) {
                 <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-amber-500 text-stone-950 font-bold text-[10px] uppercase tracking-wider shadow-lg flex items-center gap-1 border border-amber-300">
@@ -668,6 +878,7 @@
                 <img 
                   [src]="item.imageUrl" 
                   [alt]="item.title" 
+                  loading="lazy"
                   referrerpolicy="no-referrer"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -687,9 +898,9 @@
                 </div>
               </div>
               <!-- Always visible bottom badge on mobile/touch -->
-              <div class="p-4 bg-white sm:hidden border-t border-stone-100">
-                <span class="text-[10px] uppercase tracking-wider text-amber-800 font-bold block">{{ item.categoryLabel }}</span>
-                <p class="font-serif font-semibold text-stone-900 text-sm mt-0.5">{{ item.title }}</p>
+              <div [class]="darkMode() ? 'p-4 bg-stone-900 sm:hidden border-t border-stone-800' : 'p-4 bg-white sm:hidden border-t border-stone-100'">
+                <span [class]="darkMode() ? 'text-[10px] uppercase tracking-wider text-amber-400 font-bold block' : 'text-[10px] uppercase tracking-wider text-amber-800 font-bold block'">{{ item.categoryLabel }}</span>
+                <p [class]="darkMode() ? 'font-serif font-semibold text-white text-sm mt-0.5' : 'font-serif font-semibold text-stone-900 text-sm mt-0.5'">{{ item.title }}</p>
               </div>
             </button>
           }
@@ -698,7 +909,7 @@
     </section>
 
     <!-- Interactive Project Estimate Calculator -->
-    <section id="calculator" class="py-24 bg-stone-900 text-white relative overflow-hidden">
+    <section id="calculator" class="py-24 bg-stone-900 text-white relative overflow-hidden scroll-mt-32">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="text-center max-w-3xl mx-auto mb-16">
           <span class="text-xs font-bold tracking-widest text-amber-400 uppercase mb-2 block">Instant Estimate Guide</span>
@@ -931,15 +1142,15 @@
               </p>
             </div>
 
-            <a 
-              href="/rochester_masonry_market_explorer (1).html" 
-              target="_blank" 
-              class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-bold text-xs transition-all shadow-md gap-2 whitespace-nowrap"
+            <button 
+              type="button"
+              (click)="openCompetitorsPage('top')"
+              class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-bold text-xs transition-all shadow-md gap-2 whitespace-nowrap cursor-pointer"
             >
               <mat-icon class="text-sm">insights</mat-icon>
               View Full Market Comparison Report
-              <mat-icon class="text-xs">open_in_new</mat-icon>
-            </a>
+              <mat-icon class="text-xs">arrow_forward</mat-icon>
+            </button>
           </div>
 
           <!-- 3-Column Comparison Features -->
@@ -994,7 +1205,7 @@
     </section>
 
     <!-- About Clark & Wolcott & Heritage Section -->
-    <section id="about" [class]="darkMode() ? 'py-24 bg-stone-950 text-stone-100 border-t border-stone-800' : 'py-24 bg-stone-100 text-stone-900 border-t border-stone-200'">
+    <section id="about" [class]="darkMode() ? 'py-24 bg-stone-950 text-stone-100 border-t border-stone-800 scroll-mt-32' : 'py-24 bg-stone-100 text-stone-900 border-t border-stone-200 scroll-mt-32'">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div class="lg:col-span-5 space-y-4">
@@ -1002,6 +1213,7 @@
               <img 
                 src="/images/Home Masonry/DSCN0047.JPG" 
                 alt="Clark & Wolcott Masonry Craftsmanship" 
+                loading="lazy"
                 referrerpolicy="no-referrer"
                 class="w-full h-auto object-cover"
               />
@@ -1013,7 +1225,7 @@
           </div>
 
           <div class="lg:col-span-7 space-y-6">
-            <span class="text-xs font-bold tracking-widest text-amber-700 dark:text-amber-400 uppercase block">35 Years of Dedicated Excellence</span>
+            <span [class]="darkMode() ? 'text-xs font-bold tracking-widest text-amber-400 uppercase block' : 'text-xs font-bold tracking-widest text-amber-700 uppercase block'">35 Years of Dedicated Excellence</span>
             <h2 [class]="darkMode() ? 'text-3xl sm:text-4xl font-serif font-bold text-white leading-tight' : 'text-3xl sm:text-4xl font-serif font-bold text-stone-900 leading-tight'">
               A Legacy Built on Integrity, Safety & Superior Craftsmanship
             </h2>
@@ -1082,7 +1294,7 @@
     <section [class]="darkMode() ? 'py-20 bg-stone-950 text-stone-100 border-t border-stone-800' : 'py-20 bg-stone-50 text-stone-900 border-t border-stone-200'">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-14">
-          <span class="text-xs font-bold tracking-widest text-amber-700 dark:text-amber-400 uppercase mb-2 block">Clear Answers</span>
+          <span [class]="darkMode() ? 'text-xs font-bold tracking-widest text-amber-400 uppercase mb-2 block' : 'text-xs font-bold tracking-widest text-amber-700 uppercase mb-2 block'">Clear Answers</span>
           <h2 [class]="darkMode() ? 'text-3xl font-serif font-bold text-white' : 'text-3xl font-serif font-bold text-stone-900'">Frequently Asked Questions</h2>
         </div>
 
@@ -1111,7 +1323,7 @@
     </section>
 
     <!-- Contact & Consultation Section -->
-    <section id="contact" class="py-24 bg-stone-900 text-white relative">
+    <section id="contact" class="py-24 bg-stone-900 text-white relative scroll-mt-32">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-stone-950 rounded-3xl overflow-hidden shadow-2xl border border-stone-800">
           <div class="grid grid-cols-1 lg:grid-cols-12">
@@ -1185,13 +1397,14 @@
                   </button>
                 </div>
               } @else {
-                <form (submit)="submitForm($event)" class="space-y-6">
+                <form [formGroup]="contactForm" (ngSubmit)="submitForm()" class="space-y-6">
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
                       <label for="first-name" class="block text-xs font-semibold text-stone-300 uppercase tracking-wider mb-2">First Name</label>
                       <input 
                         type="text" 
                         id="first-name" 
+                        formControlName="firstName"
                         required 
                         class="w-full bg-stone-900 border border-stone-700 rounded-xl px-4 py-3 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors"
                         placeholder="John" 
@@ -1202,6 +1415,7 @@
                       <input 
                         type="text" 
                         id="last-name" 
+                        formControlName="lastName"
                         required 
                         class="w-full bg-stone-900 border border-stone-700 rounded-xl px-4 py-3 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors"
                         placeholder="Smith" 
@@ -1215,6 +1429,7 @@
                       <input 
                         type="email" 
                         id="email" 
+                        formControlName="email"
                         required 
                         class="w-full bg-stone-900 border border-stone-700 rounded-xl px-4 py-3 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors"
                         placeholder="john@example.com" 
@@ -1225,6 +1440,7 @@
                       <input 
                         type="tel" 
                         id="phone" 
+                        formControlName="phone"
                         required 
                         class="w-full bg-stone-900 border border-stone-700 rounded-xl px-4 py-3 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors"
                         placeholder="(585) 555-0199" 
@@ -1237,8 +1453,8 @@
                     <textarea 
                       id="message" 
                       rows="4" 
+                      formControlName="message"
                       required 
-                      [value]="contactForm().message"
                       class="w-full bg-stone-900 border border-stone-700 rounded-xl px-4 py-3 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors"
                       placeholder="Describe your historic restoration, chimney, patio, wall, or foundation needs..."
                     ></textarea>
@@ -1246,7 +1462,7 @@
 
                   <button 
                     type="submit" 
-                    class="w-full py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-base transition-colors shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+                    class="w-full py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-base transition-colors shadow-lg hover:shadow-xl flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <mat-icon>send</mat-icon>
                     Submit Consultation Request
@@ -1258,16 +1474,19 @@
         </div>
       </div>
     </section>
+    }
   </main>
 
   <!-- Ask an Expert Popup Modal -->
   @if (isAskExpertModalOpen()) {
-    <div class="fixed inset-0 z-50 bg-stone-950/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-fadeIn">
-      <div class="relative max-w-lg w-full bg-stone-900 rounded-3xl p-6 sm:p-8 border border-amber-500/30 shadow-2xl text-white">
+    <div role="dialog" aria-modal="true" aria-label="Ask an Expert" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 animate-fadeIn">
+      <button type="button" (click)="closeAskExpertModal()" aria-label="Close Ask an Expert backdrop" class="absolute inset-0 bg-stone-950/85 backdrop-blur-md cursor-default"></button>
+      <div class="relative z-10 max-w-lg w-full bg-stone-900 rounded-3xl p-6 sm:p-8 border border-amber-500/30 shadow-2xl text-white">
         <!-- Close button -->
         <button 
           (click)="closeAskExpertModal()" 
           type="button"
+          aria-label="Close Ask an Expert modal"
           class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-stone-800 text-stone-300 flex items-center justify-center hover:bg-amber-600 hover:text-white transition-colors"
         >
           <mat-icon>close</mat-icon>
@@ -1304,7 +1523,7 @@
             <p class="text-xs text-emerald-200 font-light leading-relaxed">
               Thank you for reaching out. A Clark & Wolcott masonry expert will review your specific project inquiry and get back to you shortly.
             </p>
-            <button (click)="closeAskExpertModal()" class="mt-3 px-6 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors">
+            <button type="button" (click)="closeAskExpertModal()" class="mt-3 px-6 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors">
               Close Window
             </button>
           </div>
@@ -1313,12 +1532,13 @@
             Have a specific question about historic mortar matching, chimney safety, winter brickwork, or site inspection? Send us your question below.
           </p>
 
-          <form (submit)="submitAskExpert($event)" class="space-y-4">
+          <form [formGroup]="askExpertForm" (ngSubmit)="submitAskExpert()" class="space-y-4">
             <div>
               <label for="expert-name" class="block text-[11px] font-semibold text-stone-300 uppercase tracking-wider mb-1">Your Name</label>
               <input 
                 type="text" 
                 id="expert-name" 
+                formControlName="name"
                 required
                 class="w-full bg-stone-950 border border-stone-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors"
                 placeholder="e.g. Sarah Miller" 
@@ -1330,6 +1550,7 @@
               <input 
                 type="text" 
                 id="expert-contact" 
+                formControlName="contact"
                 required
                 class="w-full bg-stone-950 border border-stone-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors"
                 placeholder="(585) 555-0199 or sarah@example.com" 
@@ -1341,6 +1562,7 @@
               <textarea 
                 id="expert-question" 
                 rows="3" 
+                formControlName="question"
                 required
                 class="w-full bg-stone-950 border border-stone-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors"
                 placeholder="e.g. Do you test original mortar composition before tuckpointing an 1890s brick home?"
@@ -1350,7 +1572,7 @@
             <div class="pt-2 flex items-center gap-3">
               <button 
                 type="submit" 
-                class="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs transition-colors shadow-lg flex items-center justify-center gap-1.5"
+                class="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs transition-colors shadow-lg flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <mat-icon class="text-sm">send</mat-icon>
                 Submit Question to Clark & Wolcott
@@ -1358,7 +1580,7 @@
               <button 
                 type="button" 
                 (click)="closeAskExpertModal()"
-                class="py-3 px-4 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-semibold text-xs transition-colors"
+                class="py-3 px-4 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-semibold text-xs transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -1371,11 +1593,14 @@
 
   <!-- Image Lightbox Modal -->
   @if (selectedImage(); as img) {
-    <div class="fixed inset-0 z-50 bg-stone-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 animate-fadeIn">
-      <div class="relative max-w-4xl w-full bg-stone-900 rounded-3xl overflow-hidden border border-stone-800 shadow-2xl flex flex-col md:flex-row">
+    <div role="dialog" aria-modal="true" [attr.aria-label]="img.title" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 animate-fadeIn">
+      <button type="button" (click)="closeLightbox()" aria-label="Close image preview backdrop" class="absolute inset-0 bg-stone-950/90 backdrop-blur-md cursor-default"></button>
+      <div class="relative z-10 max-w-4xl w-full bg-stone-900 rounded-3xl overflow-hidden border border-stone-800 shadow-2xl flex flex-col md:flex-row">
         <!-- Close button -->
         <button 
+          type="button"
           (click)="closeLightbox()" 
+          aria-label="Close image preview"
           class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-stone-950/80 text-white flex items-center justify-center hover:bg-amber-600 transition-colors"
         >
           <mat-icon>close</mat-icon>
@@ -1414,7 +1639,7 @@
               <mat-icon class="text-sm">phone</mat-icon>
               Ask Clark & Wolcott About Similar Work
             </a>
-            <button (click)="closeLightbox()" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-400 text-xs font-semibold text-center transition-colors">
+            <button type="button" (click)="closeLightbox()" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-400 text-xs font-semibold text-center transition-colors">
               Close Preview
             </button>
           </div>
@@ -1443,12 +1668,13 @@
         <div>
           <h4 class="font-serif font-semibold text-white text-sm mb-4">Services</h4>
           <ul class="space-y-2 text-xs">
-            <li><a href="#historic-restoration" class="hover:text-amber-400 transition-colors">Historic Restoration</a></li>
-            <li><a href="#home-masonry" class="hover:text-amber-400 transition-colors">Home Masonry</a></li>
-            <li><a href="#home-remodeling" class="hover:text-amber-400 transition-colors">Home Remodeling</a></li>
-            <li><a href="#commercial-masonry" class="hover:text-amber-400 transition-colors">Commercial Masonry</a></li>
-            <li><a href="#gallery" class="hover:text-amber-400 transition-colors">Work Gallery</a></li>
-            <li><a href="#calculator" class="hover:text-amber-400 transition-colors">Estimate Calculator</a></li>
+            <li><a href="#historic-restoration" (click)="navigateSection('historic-restoration'); $event.preventDefault()" class="hover:text-amber-400 transition-colors">Historic Restoration</a></li>
+            <li><a href="#home-masonry" (click)="navigateSection('home-masonry'); $event.preventDefault()" class="hover:text-amber-400 transition-colors">Home Masonry</a></li>
+            <li><a href="#home-remodeling" (click)="navigateSection('home-remodeling'); $event.preventDefault()" class="hover:text-amber-400 transition-colors">Home Remodeling</a></li>
+            <li><a href="#commercial-masonry" (click)="navigateSection('commercial-masonry'); $event.preventDefault()" class="hover:text-amber-400 transition-colors">Commercial Masonry</a></li>
+            <li><a href="#gallery" (click)="navigateSection('gallery'); $event.preventDefault()" class="hover:text-amber-400 transition-colors">Work Gallery</a></li>
+            <li><a href="#calculator" (click)="navigateSection('calculator'); $event.preventDefault()" class="hover:text-amber-400 transition-colors">Estimate Calculator</a></li>
+            <li><button type="button" (click)="openCompetitorsPage('top')" class="hover:text-amber-400 transition-colors">Us vs. Competitors</button></li>
           </ul>
         </div>
 
