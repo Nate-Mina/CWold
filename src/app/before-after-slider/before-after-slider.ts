@@ -351,8 +351,8 @@ export class BeforeAfterSliderComponent {
       id: 'heritage-pier',
       title: 'Heritage Fieldstone Pier & Wall Restoration',
       location: 'Pittsford Village Historic Home',
-      beforeImage: '/images/Historic Restoration/663_565075226849709_701324705_n.jpg',
-      afterImage: '/images/Historic Restoration/663_565075226849709_701324705_n_edited.jpg',
+      beforeImage: '/images/before-after/heritage_pier_before_1796181716567.jpg',
+      afterImage: '/images/before-after/heritage_pier_after_1796181717101.jpg',
       beforeDesc: 'Deteriorated mortar between historic fieldstones on porch pier, structural settling and vegetation growth.',
       afterDesc: 'Fully repointed stone pier with structural tie-ins and stone face restoration matching surrounding wall architecture.',
       techniques: [

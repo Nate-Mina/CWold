@@ -356,11 +356,11 @@ export class App implements AfterViewInit {
     },
     {
       id: 'h3',
-      title: 'Historic Facade & Stone Restoration',
+      title: 'Historic Fieldstone Foundation Restoration',
       category: 'historic',
       categoryLabel: 'Historic Restoration',
       imageUrl: '/images/before-after/stone_foundation_after_1786033391106.jpg',
-      description: 'Complete restoration of historic stone foundation and exterior masonry details.',
+      description: 'Complete repointing and structural stabilization of an irregular natural fieldstone foundation wall with breathable lime mortar.',
       location: 'Canandaigua Historic Estate (Est. 1885)',
       hasBeforeAfter: true,
       beforeAfterProjectId: 'stone-foundation',
@@ -369,275 +369,275 @@ export class App implements AfterViewInit {
     },
     {
       id: 'h4',
-      title: 'Period Brickwork & Mortar Matching',
+      title: 'Historic Cream Brick Colonial Facade',
       category: 'historic',
       categoryLabel: 'Historic Restoration',
       imageUrl: '/images/Historic Restoration/580923_565074843516414_1752540905_n.jpg',
-      description: 'Restoration of historic red brick courses with custom aggregate mortar matching.',
+      description: 'Period brickwork and mortar matching across a cream brick Colonial facade, ornate circular window surround, and brick garden planter.',
       location: 'Geneva Historic Property'
     },
     {
       id: 'h5',
-      title: 'Heritage Foundation Repair & Rebuilding',
+      title: 'Heritage Fieldstone Pier & Wall Restoration',
       category: 'historic',
       categoryLabel: 'Historic Restoration',
-      imageUrl: '/images/Historic Restoration/663_565075226849709_701324705_n_edited.jpg',
-      description: 'Structural stabilization and repointing of fieldstone foundation wall on a historic estate.',
-      location: 'Canandaigua, NY',
+      imageUrl: '/images/before-after/heritage_pier_after_1796181717101.jpg',
+      description: 'Structural stabilization, stone resetting, and custom lime mortar repointing of a historic fieldstone porch pier and adjoining garden wall.',
+      location: 'Pittsford Village Historic Home',
       hasBeforeAfter: true,
       beforeAfterProjectId: 'heritage-pier',
-      beforeImageUrl: '/images/Historic Restoration/663_565075226849709_701324705_n.jpg',
-      afterImageUrl: '/images/Historic Restoration/663_565075226849709_701324705_n_edited.jpg'
+      beforeImageUrl: '/images/before-after/heritage_pier_before_1796181716567.jpg',
+      afterImageUrl: '/images/before-after/heritage_pier_after_1796181717101.jpg'
     },
     {
       id: 'h6',
-      title: 'Historic Porch & Stonework Restoration',
+      title: 'Historic Whitewashed Brick Home & Walkway',
       category: 'historic',
       categoryLabel: 'Historic Restoration',
       imageUrl: '/images/Historic Restoration/734637_565074650183100_1858353338_n.jpg',
-      description: 'Rebuilding historic stone steps and retaining piers to original architectural specifications.',
+      description: 'Preservation of historic painted brick exterior, bay window masonry, and traditional brick garden walkway.',
       location: 'Rochester, NY'
     },
 
     // Home Masonry
     {
       id: 'r1',
-      title: 'Custom Natural Stone Patio & Sitting Wall',
+      title: 'Paver Patio & Stacked Block Sitting Wall Build',
       category: 'residential',
       categoryLabel: 'Residential Masonry',
       imageUrl: '/images/Home Masonry/photo_1201688573188368.jpg',
-      description: 'Hand-cut bluestone patio paired with a curved dry-stacked stone sitting wall.',
+      description: 'Irregular flagstone-style paver patio under construction over compacted stone base alongside a dark stacked block sitting wall.',
       location: 'Penfield, NY'
     },
     {
       id: 'r2',
-      title: 'Residential Brick Steps & Entry Walkway',
+      title: 'Precision Flagstone Paver Patio Installation',
       category: 'residential',
       categoryLabel: 'Residential Masonry',
       imageUrl: '/images/Home Masonry/photo_1201688606521698.jpg',
-      description: 'Custom red brick steps with bullnose coping and matching paver walkway.',
+      description: 'Hand-setting irregular gray patio pavers onto a screeded aggregate bedding layer with tight string-line alignment.',
       location: 'Brighton, NY'
     },
     {
       id: 'r3',
-      title: 'Stacked Stone Retaining Wall Installation',
+      title: 'Completed Charcoal Paver Patio & Sitting Wall',
       category: 'residential',
       categoryLabel: 'Residential Masonry',
       imageUrl: '/images/Home Masonry/photo_1202792723077953.jpg',
-      description: 'Heavy-duty natural stone retaining wall engineered for hillside erosion control.',
+      description: 'Finished irregular charcoal and slate-toned paver patio bordered by a capped dark masonry block sitting wall.',
       location: 'Fairport, NY'
     },
     {
       id: 'r4',
-      title: 'Custom Brick Fireplace & Hearth',
+      title: 'Engineered Patio Base & String-Line Layout',
       category: 'residential',
       categoryLabel: 'Residential Masonry',
       imageUrl: '/images/Home Masonry/photo_1203395639684328.jpg',
-      description: 'Full-height masonry fireplace rebuild with custom mantel and raised brick hearth.',
+      description: 'Plate compaction of crushed stone sub-base and string-line layout ensuring freeze-thaw stability beneath custom patio pavers.',
       location: 'Webster, NY'
     },
     {
       id: 'r5',
-      title: 'Flagstone Walkway & Decorative Masonry',
+      title: 'Curved Stone Paver Border & Garden Edge',
       category: 'residential',
       categoryLabel: 'Residential Masonry',
       imageUrl: '/images/Home Masonry/photo_1203395703017655.jpg',
-      description: 'Irregular flagstone path set in mortar bed with finished granite border.',
+      description: 'Precision-cut irregular stone patio pavers swept in a clean curve around a landscaped garden bed along the foundation wall.',
       location: 'Pittsford, NY'
     },
     {
       id: 'r6',
-      title: 'Residential Foundation Wall Repair',
+      title: 'Split-Face Block Steps & Tread Construction',
       category: 'residential',
       categoryLabel: 'Residential Masonry',
       imageUrl: '/images/Home Masonry/photo_1203395869684305.jpg',
-      description: 'Rebuilding damaged block foundation section and applying exterior waterproofing.',
+      description: 'Building multi-tier split-face masonry block steps and stone treads over a compacted crushed-gravel base.',
       location: 'Irondequoit, NY'
     },
     {
       id: 'r7',
-      title: 'Custom Masonry Fire Pit & Outdoor Kitchen',
+      title: 'Multi-Piece Paver Patio & Perimeter Wall',
       category: 'residential',
       categoryLabel: 'Residential Masonry',
       imageUrl: '/images/Home Masonry/photo_1203395993017626.jpg',
-      description: 'Circular stone fire pit and integrated stone outdoor seating area.',
+      description: 'Interlocking irregular patio pavers fitted cleanly against a curved dark stacked-stone sitting wall and block foundation.',
       location: 'Mendon, NY'
     },
     {
       id: 'r8',
-      title: 'Decorative Block Retaining Wall',
+      title: 'Curved Tumbled Paver Walkway & Soldier Border',
       category: 'residential',
       categoryLabel: 'Residential Masonry',
       imageUrl: '/images/Home Masonry/photo_1339999486023942.jpg',
-      description: 'Segmental retaining wall installation with capstones for garden terracing.',
+      description: 'Custom tumbled concrete paver front walkway framed with a curved bullnose soldier-course border from the porch steps.',
       location: 'Rochester, NY'
     },
 
     // Home Remodeling
     {
       id: 'rem1',
-      title: 'Masonry Addition & Exterior Remodeling',
+      title: 'Custom Kitchen Island & Maple Cabinetry Remodel',
       category: 'remodeling',
       categoryLabel: 'Home Remodeling',
       imageUrl: '/images/Home Remodeling/photo_1124788804211679.jpg',
-      description: 'Seamless integration of new stone masonry addition onto existing home exterior.',
+      description: 'Interior kitchen remodeling featuring custom maple cabinetry, center island framing, and warm architectural finishes.',
       location: 'Pittsford, NY'
     },
     {
       id: 'rem2',
-      title: 'Interior Stone Veneer Accent Wall',
+      title: 'Open-Concept Dining Pass-Through & Trimwork',
       category: 'remodeling',
       categoryLabel: 'Home Remodeling',
       imageUrl: '/images/Home Remodeling/photo_1124788820878344.jpg',
-      description: 'Interior remodel featuring floor-to-ceiling ledger stone fireplace surround.',
+      description: 'Structural wall opening linking kitchen and dining areas with refinished hardwood flooring and crisp white trimwork.',
       location: 'Victor, NY'
     },
     {
       id: 'rem3',
-      title: 'Basement Masonry & Waterproofing Remodel',
+      title: 'Granite Countertop & Kitchen Appliance Suite',
       category: 'remodeling',
       categoryLabel: 'Home Remodeling',
       imageUrl: '/images/Home Remodeling/photo_1124788834211676.jpg',
-      description: 'Basement wall repointing, seal coating, and structural pier installation.',
+      description: 'Completed residential kitchen renovation with dark granite countertops, pendant lighting, and stainless steel appliances.',
       location: 'Rochester, NY'
     },
     {
       id: 'rem4',
-      title: 'Custom Entryway Brickwork Renovation',
+      title: 'Kitchen Peninsula, Rear Entry & Structural Opening',
       category: 'remodeling',
       categoryLabel: 'Home Remodeling',
       imageUrl: '/images/Home Remodeling/photo_1124788854211674.jpg',
-      description: 'Complete overhaul of front porch steps, brick pillars, and stone trim.',
+      description: 'Remodeled kitchen and rear entryway featuring granite peninsula seating, fresh door trim, and a wide cased dining opening.',
       location: 'Brighton, NY'
     },
     {
       id: 'rem5',
-      title: 'Home Exterior Stone Transformation',
+      title: 'Hardwood Floor Refinishing & Dining Room Opening',
       category: 'remodeling',
       categoryLabel: 'Home Remodeling',
       imageUrl: '/images/Home Remodeling/photo_1124788874211672.jpg',
-      description: 'Replacing vinyl siding accent with hand-laid natural stone veneer facade.',
+      description: 'Refinished oak flooring, custom cased load-bearing opening, and warm two-tone wall finishes in a full interior remodel.',
       location: 'Canandaigua, NY'
     },
     {
       id: 'rem6',
-      title: 'Structural Wall Support & Pier Construction',
+      title: 'Maple Kitchen Cabinetry, Island & Lighting Finish',
       category: 'remodeling',
       categoryLabel: 'Home Remodeling',
       imageUrl: '/images/Home Remodeling/photo_1124788904211669.jpg',
-      description: 'Masonry pier construction for house raising and load-bearing beam support.',
+      description: 'Custom maple cabinetry, granite island workspace, pendant lighting, and hardwood floors from a complete home kitchen remodel.',
       location: 'Rochester, NY'
     },
 
     // Commercial Masonry
     {
       id: 'c1',
-      title: 'Commercial Building Facade Restoration',
+      title: 'Commercial Storefront Brick Wall & Sidewalk Apron',
       category: 'commercial',
       categoryLabel: 'Commercial Masonry',
       imageUrl: '/images/Commercial Masonry/photo_565078396849392.jpg',
-      description: 'Storefront brick repointing, lintel replacement, and structural maintenance for commercial real estate.',
+      description: 'Exterior brick knee wall, glass solarium curb masonry, and newly poured concrete sidewalk apron for a commercial restaurant.',
       location: 'Downtown Rochester'
     },
     {
       id: 'c2',
-      title: 'Institutional Church & Stone Restoration',
+      title: 'Commercial Exterior Brickwork & Concrete Walk',
       category: 'commercial',
       categoryLabel: 'Commercial Masonry',
       imageUrl: '/images/Commercial Masonry/photo_565078466849385.jpg',
-      description: 'Heavy stone masonry repointing, bell tower brick maintenance, and structural mortar repairs.',
+      description: 'Commercial storefront brick knee wall construction and brushed concrete perimeter walkway along a drive-thru lane.',
       location: 'Rochester, NY'
     },
     {
       id: 'c3',
-      title: 'CMU Block & Commercial Wall Construction',
+      title: 'Commercial Concrete Entrance, ADA Ramp & Brick Wall',
       category: 'commercial',
       categoryLabel: 'Commercial Masonry',
       imageUrl: '/images/Commercial Masonry/photo_565078616849370.jpg',
-      description: 'Structural concrete block (CMU) wall construction, bond beam installation, and commercial enclosures.',
+      description: 'Freshly poured commercial concrete entry sidewalk, accessible ADA ramp grading, and adjoining brick planter wall.',
       location: 'Brighton Commercial Park'
     },
     {
       id: 'c4',
-      title: 'Commercial Parapet Wall Rebuilding',
+      title: 'Commercial Solarium Ceramic Tile & Curb Masonry',
       category: 'commercial',
       categoryLabel: 'Commercial Masonry',
       imageUrl: '/images/Commercial Masonry/photo_565078683516030.jpg',
-      description: 'Rebuilding deteriorated roof parapet brick courses, installing coping stones, and waterproofing.',
+      description: 'Interior commercial dining solarium ceramic floor tiling laid cleanly along exterior brick window curb walls.',
       location: 'Irondequoit, NY'
     },
     {
       id: 'c5',
-      title: 'Storefront Brickwork & Steel Lintels',
+      title: 'Commercial Dining Room Quarry Tile Renovation',
       category: 'commercial',
       categoryLabel: 'Commercial Masonry',
       imageUrl: '/images/Commercial Masonry/photo_565078850182680.jpg',
-      description: 'Replacing rusted steel window/door lintels and relaying matching commercial brick courses.',
+      description: 'Heavy-duty commercial quarry tile floor installation and masonry base work throughout a high-traffic restaurant dining room.',
       location: 'East Rochester'
     },
     {
       id: 'c6',
-      title: 'Commercial Chimney & Flue Service',
+      title: 'Finished Commercial Dining Floor & Solarium Curb',
       category: 'commercial',
       categoryLabel: 'Commercial Masonry',
       imageUrl: '/images/Commercial Masonry/photo_565078960182669.jpg',
-      description: 'Industrial masonry chimney rebuilding, crown pouring, and flue liner installation for facilities.',
+      description: 'Completed commercial quarry tile flooring, grouted joints, and exterior brick window curb finish in a sunlit dining area.',
       location: 'Canandaigua, NY'
     },
 
     // Specialty Gallery
     {
       id: 'g1',
-      title: 'Detailed Mortar Joint Craftsmanship',
+      title: 'Curved Retaining Wall & Custom Raised Deck',
       category: 'gallery',
       categoryLabel: 'Specialty Gallery',
       imageUrl: '/images/gallery/photo_767347569955806.jpg',
-      description: 'Close-up of Grapevine mortar joint tooling on historic brick structure.',
+      description: 'Curved segmented stone retaining wall paired with a custom stained raised wood deck and built-in bench seating.',
       location: 'East Ave, Rochester'
     },
     {
       id: 'g2',
-      title: 'Custom Blended Stone Architectural Arch',
+      title: 'Multi-Level Retaining Wall & Stained Cedar Deck',
       category: 'gallery',
       categoryLabel: 'Specialty Gallery',
       imageUrl: '/images/gallery/photo_767347599955803.jpg',
-      description: 'Self-supporting masonry arch entryway constructed with keystones.',
+      description: 'Tiered segmented stone retaining wall integrated cleanly alongside a custom stained cedar deck and privacy screen.',
       location: 'Geneva, NY'
     },
     {
       id: 'g3',
-      title: 'Heritage Stone Wall Preservation',
+      title: 'Walkout Paver Patio, Block Steps & Two-Tier Deck',
       category: 'gallery',
       categoryLabel: 'Specialty Gallery',
       imageUrl: '/images/gallery/photo_767347613289135.jpg',
-      description: 'Restored 100-year-old boundary stone wall using original fieldstones.',
+      description: 'Interlocking paver walkout patio and masonry block steps transitioning up to a custom stained two-tier wood deck.',
       location: 'Mendon, NY'
     },
     {
       id: 'g4',
-      title: 'Commercial Brick Facade Restoration',
+      title: 'Custom Deck Stairs, Bench Seating & Paver Patio',
       category: 'gallery',
       categoryLabel: 'Specialty Gallery',
       imageUrl: '/images/gallery/photo_767347633289133.jpg',
-      description: 'Full elevation tuckpointing and lintel replacement on historic storefront.',
+      description: 'Wide stained timber stairs, integrated bench seating, and lower walkout paver patio framed by masonry retaining walls.',
       location: 'Downtown Rochester'
     },
     {
       id: 'g5',
-      title: 'Decorative Paver Patio Design',
+      title: 'Illuminated Deck Staircase & Perimeter Stone Wall',
       category: 'gallery',
       categoryLabel: 'Specialty Gallery',
       imageUrl: '/images/gallery/photo_767347653289131.jpg',
-      description: 'Multi-toned interlocking concrete paver patio with soldier-course border.',
+      description: 'Custom stained wood staircase with low-voltage post lighting descending to a landscaped paver patio and stone retaining wall.',
       location: 'Webster, NY'
     },
     {
       id: 'g6',
-      title: 'Foundation Structural Reinforcement',
+      title: 'Brick Entry Porch & Walkway Base Excavation',
       category: 'gallery',
       categoryLabel: 'Specialty Gallery',
       imageUrl: '/images/gallery/photo_767349126622317.jpg',
-      description: 'Reinforced masonry underpinning for foundation stabilization.',
+      description: 'Front brick entry porch paired with precision trench excavation and gravel base preparation for a new stone walkway.',
       location: 'Rochester, NY'
     }
   ];
